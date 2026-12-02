@@ -1,0 +1,55 @@
+# Configuration for PIET RAG pipeline
+
+paths:
+  dataset_root: "../piet_dataset"
+  index_dir: "./data"
+
+sources:
+  pages_jsonl: "piet_data/cleaned/pages_clean.jsonl"
+  docs_jsonl: "piet_data/cleaned/docs_clean_all.jsonl"
+  markdown_docs:
+    - "piet_data/cleaned/BTech_Departments_Document.md"
+    - "piet_data/cleaned/BTech_Vision_Mission_Document.md"
+  external_portals_json: "piet_data/external_portals_scraped.json"
+  faculty_personas_json: "dataset/faculty_personas.json"
+  domain_qa_jsonl: "dataset/piet_domain.jsonl"
+  enriched_qa_jsonl: "piet_data/cleaned/enriched_qa_cache.jsonl"
+  synthesized_qa_jsonl: "dataset/piet_synthesized_sft.jsonl"
+
+filtering:
+  excluded_categories:
+    - "student_records"
+  min_text_chars: 80
+  min_alpha_ratio: 0.35
+  skip_pii_biodata: true
+
+chunking:
+  chunk_size_chars: 1100
+  chunk_overlap_chars: 180
+  min_chunk_chars: 60
+
+embedding:
+  model_name: "BAAI/bge-small-en-v1.5"
+  batch_size: 64
+  query_prefix: "Represent this sentence for searching relevant passages: "
+
+retrieval:
+  top_k: 6
+  dense_candidates: 30
+  bm25_candidates: 30
+  rrf_k: 60
+  dense_weight: 1.0
+  bm25_weight: 0.85
+  curated_boost: 1.20
+
+llm:
+  # backend: "auto" | "ollama" | "openai" | "extractive"
+  # "auto" tries Ollama first (if reachable), then OpenAI env key, else extractive fallback.
+  backend: "auto"
+  ollama_url: "http://127.0.0.1:11434"
+  ollama_model: "qwen2.5-coder:7b"
+  openai_base_url: "https://api.openai.com/v1"
+  openai_model: "gpt-4o-mini"
+  temperature: 0.2
+  max_tokens: 700
+  timeout_seconds: 60.0

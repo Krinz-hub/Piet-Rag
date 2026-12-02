@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piet-rag"
+version = "0.1.0"
+description = "Hybrid RAG system for Panipat Institute of Engineering & Technology (PIET) dataset"
+requires-python = ">=3.11"
+dependencies = [
+    "fastembed>=0.6.0",
+    "numpy>=1.26.0",
+    "rank-bm25>=0.2.2",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0.0",
+    "rich>=13.0.0",
+    "httpx>=0.27.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "fastembed-gpu>=0.6.0",
+]
+
+[project.scripts]
+piet-rag = "piet_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
