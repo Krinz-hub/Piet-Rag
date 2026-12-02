@@ -1,6 +1,6 @@
 # PIET RAG
 
-Local hybrid Retrieval-Augmented Generation (RAG) system for the **Panipat Institute of Engineering & Technology (PIET)** dataset (`../piet_dataset`).
+Local hybrid Retrieval-Augmented Generation (RAG) system for the **Panipat Institute of Engineering & Technology (PIET)** dataset (bundled in `piet_dataset/`).
 
 ## Architecture
 

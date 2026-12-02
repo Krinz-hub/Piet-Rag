@@ -106,7 +106,7 @@ def load_config(config_path: str | Path | None = None) -> RagConfig:
     paths_raw = raw.get("paths", {})
     dataset_root = _resolve(
         project_root,
-        os.environ.get("PIET_DATASET_ROOT", paths_raw.get("dataset_root", "../piet_dataset")),
+        os.environ.get("PIET_DATASET_ROOT", paths_raw.get("dataset_root", "./piet_dataset")),
     )
     index_dir = _resolve(
         project_root,

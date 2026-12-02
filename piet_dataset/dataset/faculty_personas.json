@@ -1,0 +1,309 @@
+{
+  "dp sir": {
+    "name": "Prof. (Dr.) Devendra Prasad",
+    "role": "Professor & Head",
+    "dept": "CSE (AI & ML)",
+    "qual": "B.E., M.Tech., Ph.D.",
+    "area": "Sensor Networks, Machine Learning, IoT",
+    "email": "prasad.cse@piet.co.in",
+    "aliases": [
+      "dp sir",
+      "devendra prasad",
+      "devendra sir",
+      "prasad sir",
+      "dp",
+      "hod aiml",
+      "aiml hod"
+    ]
+  },
+  "suresh sir": {
+    "name": "Dr. Suresh Chand Gupta",
+    "role": "Professor & Head",
+    "dept": "CSE",
+    "qual": "B.Tech, M.Tech, Ph.D.",
+    "area": "Software Engineering, Software Reusability",
+    "email": "hod.cse@piet.co.in",
+    "aliases": [
+      "suresh sir",
+      "suresh gupta sir",
+      "gupta sir",
+      "hod cse",
+      "cse hod"
+    ]
+  },
+  "basant sir": {
+    "name": "Dr. Basant Kumar Verma",
+    "role": "Professor & Head",
+    "dept": "CSE (AI & DS)",
+    "qual": "M.E., Ph.D.",
+    "area": "Data Science, Big Data, Data Analytics",
+    "email": "bkverma.cse-aids@piet.co.in",
+    "aliases": [
+      "basant sir",
+      "basant verma sir",
+      "bk verma sir",
+      "hod aids",
+      "aids hod"
+    ]
+  },
+  "shakti sir": {
+    "name": "Dr. Shakti Arora",
+    "role": "Associate Professor & Head",
+    "dept": "CSE (Cyber Security)",
+    "qual": "Ph.D.",
+    "area": "Artificial Intelligence, Cyber Security",
+    "email": "shakti.cse@piet.co.in",
+    "aliases": [
+      "shakti sir",
+      "shakti arora sir",
+      "arora sir",
+      "hod cyber",
+      "cyber hod"
+    ]
+  },
+  "anju maam": {
+    "name": "Dr. Anju Bhandari Gandhi",
+    "role": "Professor Incharge (R&D) & Professor",
+    "dept": "CSE",
+    "qual": "B.Tech, M.Tech, Ph.D.",
+    "area": "Artificial Intelligence, Machine Learning, Fuzzy Logic",
+    "email": "anjugandhi.cse@piet.co.in",
+    "aliases": [
+      "anju maam",
+      "anju gandhi maam",
+      "gandhi maam",
+      "r&d head"
+    ]
+  },
+  "stuti maam": {
+    "name": "Dr. Stuti Mehla",
+    "role": "Associate Professor",
+    "dept": "CSE",
+    "qual": "B.Tech., M.Tech., Ph.D.",
+    "area": "Data Science, Machine Learning",
+    "email": "stutimehla.cse@piet.co.in",
+    "aliases": [
+      "stuti maam",
+      "mehla maam",
+      "stuti"
+    ]
+  },
+  "manoj sir": {
+    "name": "Dr. Manoj Arora",
+    "role": "Professor & Head",
+    "dept": "Electronics & Communication Engineering (ECE)",
+    "qual": "B.E., M.Tech., Ph.D.",
+    "area": "Information Theory and Coding, Embedded Systems & Communication",
+    "email": "drmanoj.ece@piet.co.in",
+    "aliases": [
+      "manoj sir",
+      "manoj arora sir",
+      "hod ece",
+      "ece hod"
+    ]
+  },
+  "sunil sir": {
+    "name": "Dr. Sunil Dhull",
+    "role": "Associate Professor & Head",
+    "dept": "Mechanical Engineering",
+    "qual": "B.Tech, M.Tech, Ph.D.",
+    "area": "Production and Industrial Engineering",
+    "email": "sunildhull.mech@piet.co.in",
+    "aliases": [
+      "sunil sir",
+      "dhull sir",
+      "hod mech",
+      "mech hod"
+    ]
+  },
+  "vishal sir": {
+    "name": "Dr. Vishal Dabra",
+    "role": "Associate Professor",
+    "dept": "Mechanical Engineering",
+    "qual": "B.Tech, M.Tech, Ph.D.",
+    "area": "Heat Transfer & Solar Energy",
+    "email": "vishaldabra.mech@piet.co.in",
+    "aliases": [
+      "vishal sir",
+      "dabra sir"
+    ]
+  },
+  "dhirendra sir": {
+    "name": "Dr. Dhirendra Singhal",
+    "role": "Professor & Head",
+    "dept": "Civil Engineering",
+    "qual": "B.Tech, Ph.D.",
+    "area": "Structural Engineering, Civil Engineering",
+    "email": "hod.civil@piet.co.in",
+    "aliases": [
+      "dhirendra sir",
+      "singhal sir",
+      "hod civil",
+      "civil hod"
+    ]
+  },
+  "dhamija sir": {
+    "name": "Dr. Sudershan Dhamija",
+    "role": "Professor & Head",
+    "dept": "Textile Engineering",
+    "qual": "B.Text, M.Tech, Ph.D.",
+    "area": "Textile Technology, Technical Textiles",
+    "email": "hod.textile@piet.co.in",
+    "aliases": [
+      "dhamija sir",
+      "sudershan sir",
+      "hod textile",
+      "textile hod"
+    ]
+  },
+  "himanshu sir": {
+    "name": "Dr. Himanshu Jain",
+    "role": "Professor & Head",
+    "dept": "Management Studies (MBA)",
+    "qual": "Ph.D., M.B.A., M.Com.",
+    "area": "Finance & Strategic Management",
+    "email": "himanshujain.mba@piet.co.in",
+    "aliases": [
+      "himanshu sir",
+      "himanshu jain sir",
+      "jain sir",
+      "hod mba",
+      "mba hod"
+    ]
+  },
+  "rohit sir": {
+    "name": "Dr. Rohit Garg",
+    "role": "Professor & Head",
+    "dept": "Business Studies (BBA)",
+    "qual": "Ph.D., M.B.A., M.Com.",
+    "area": "Accounting and Finance",
+    "email": "hod.bba@piet.co.in",
+    "aliases": [
+      "rohit sir",
+      "rohit garg sir",
+      "garg sir",
+      "hod bba",
+      "bba hod"
+    ]
+  },
+  "dinesh sir": {
+    "name": "Dr. Dinesh Chander Verma",
+    "role": "Professor & Head",
+    "dept": "Computer Applications (MCA)",
+    "qual": "Ph.D. (CSE), M.Tech (IT), MCA, NET",
+    "area": "MANET, Machine Learning, Data Mining",
+    "email": "hod.mca@piet.co.in",
+    "aliases": [
+      "dinesh sir",
+      "verma sir",
+      "dinesh verma sir",
+      "hod mca",
+      "mca hod"
+    ]
+  },
+  "manju maam": {
+    "name": "Dr. Manju Sardana",
+    "role": "Associate Professor & Head",
+    "dept": "BCA",
+    "qual": "B.Sc., M.Sc. (Comp. Sc.), MCA, M.Tech., Ph.D., UGC NET",
+    "area": "Data Mining, Pattern Recognition",
+    "email": "hod.bca@piet.co.in",
+    "aliases": [
+      "manju maam",
+      "sardana maam",
+      "hod bca",
+      "bca hod"
+    ]
+  },
+  "vinay sir": {
+    "name": "Prof. (Dr.) Vinay Khatri",
+    "role": "Professor & Head",
+    "dept": "Applied Sciences and Humanities (ASH)",
+    "qual": "M.Sc. (Physics), M.Phil., Ph.D.",
+    "area": "Applied Physics & First-Year Engineering Foundation",
+    "email": "hod.ash@piet.co.in",
+    "aliases": [
+      "vinay sir",
+      "khatri sir",
+      "hod ash",
+      "ash hod"
+    ]
+  },
+  "deepak sir": {
+    "name": "Dr. Deepak Prabhakar Bhagwat",
+    "role": "Professor & Principal",
+    "dept": "Department of Pharmacy",
+    "qual": "M.Pharm (Pharmacology), Ph.D. (Pharm. Sci.)",
+    "area": "Pharmacology & Pharmaceutical Sciences",
+    "email": "principal.pharmacy@piet.co.in",
+    "aliases": [
+      "deepak sir",
+      "bhagwat sir",
+      "pharmacy principal",
+      "hod pharmacy"
+    ]
+  },
+  "pandey sir": {
+    "name": "Prof. (Dr.) S. R. Pandey",
+    "role": "Professor",
+    "dept": "Mechanical Engineering",
+    "qual": "Ph.D. (IIT Kharagpur)",
+    "area": "Material Science, Polymer Engineering",
+    "email": "srpandey.mech@piet.co.in",
+    "aliases": [
+      "pandey sir",
+      "s r pandey sir",
+      "sr pandey"
+    ]
+  },
+  "suman maam": {
+    "name": "Prof. (Dr.) Suman Mann",
+    "role": "Professor",
+    "dept": "CSE",
+    "qual": "B.Tech, M.Tech, Ph.D.",
+    "area": "Data Warehousing, Artificial Intelligence, Machine Learning",
+    "email": "Sumanmann.cse@piet.co.in",
+    "aliases": [
+      "suman maam",
+      "suman mann maam",
+      "mann maam"
+    ]
+  },
+  "sanjeev sir": {
+    "name": "Dr. Sanjeev Kumar",
+    "role": "Professor",
+    "dept": "Applied Sciences and Humanities (ASH)",
+    "qual": "M.Sc. (Mathematical Statistics), M.Sc. (Mathematics), M.Phil., Ph.D.",
+    "area": "Queuing Theory and Reliability",
+    "email": "drsanjeev.applied@piet.co.in",
+    "aliases": [
+      "sanjeev sir",
+      "sanjeev kumar sir"
+    ]
+  },
+  "gurpreet sir": {
+    "name": "Dr. Gurpreet Singh Bhamra",
+    "role": "Associate Professor",
+    "dept": "Computer Applications (MCA)",
+    "qual": "MCA, Ph.D.",
+    "area": "Data Science, Artificial Intelligence, Machine Learning",
+    "email": "gurpreetbhamra.dca@piet.co.in",
+    "aliases": [
+      "gurpreet sir",
+      "bhamra sir",
+      "gurpreet bhamra sir"
+    ]
+  },
+  "daisy maam": {
+    "name": "Dr. Daisy Arora",
+    "role": "Professor",
+    "dept": "Department of Pharmacy",
+    "qual": "M.Pharm (Pharmaceutics), Ph.D.",
+    "area": "Topical drug delivery systems, Design of Experiments (DoE), Quality by Design (QbD)",
+    "email": "daisy.pharmacy@piet.co.in",
+    "aliases": [
+      "daisy maam",
+      "daisy arora maam"
+    ]
+  }
+}

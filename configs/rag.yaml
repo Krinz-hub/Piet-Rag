@@ -1,7 +1,7 @@
 # Configuration for PIET RAG pipeline
 
 paths:
-  dataset_root: "../piet_dataset"
+  dataset_root: "./piet_dataset"
   index_dir: "./data"
 
 sources:

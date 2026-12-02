@@ -1,0 +1,86 @@
+[
+  {
+    "source": "collegedunia.com",
+    "category": "hostel_fees",
+    "instruction": "What are the hostel fees at PIET Panipat according to Collegedunia?",
+    "output": "According to Collegedunia, PIET hostel fees range from Rs. 80,000 to Rs. 1,40,000 per year depending on occupancy and AC options: Four Sharing is Rs. 80,000 (Non-AC) to Rs. 90,000 (AC); Three Sharing is Rs. 90,000 (Non-AC) to Rs. 1,05,000 (AC); Two Sharing is Rs. 1,10,000 (Non-AC) to Rs. 1,40,000 (AC). Girls hostel rooms with attached bathroom have an additional charge of Rs. 8,000/year."
+  },
+  {
+    "source": "collegedunia.com",
+    "category": "hostel_fees",
+    "instruction": "PIET me hostel ka kya kharcha hai standard aur AC room ka?",
+    "output": "PIET me hostel fees room sharing aur AC par depend karti hai: 4-sharing room Rs. 80,000 se Rs. 90,000/year, 3-sharing Rs. 90,000 se Rs. 1,05,000/year, aur 2-sharing Rs. 1,10,000 se Rs. 1,40,000/year hai. Isme mess food, 24/7 security, Wi-Fi aur gym facilities shamil hain."
+  },
+  {
+    "source": "collegedunia.com",
+    "category": "scholarships",
+    "instruction": "What scholarships are offered at PIET based on JEE Main ranks according to Collegedunia?",
+    "output": "As per Collegedunia verified data, PIET offers tuition fee scholarships based on JEE Main ranks: Ranks up to 50,000 get 100% scholarship; ranks 50,001 to 70,000 get 50% scholarship; ranks 70,001 to 90,000 get 25% scholarship; and ranks 90,001 to 1,00,000 get 10% scholarship."
+  },
+  {
+    "source": "collegedunia.com",
+    "category": "scholarships",
+    "instruction": "PIET me JEE Main rank par kitni scholarship milti hai?",
+    "output": "PIET me JEE Main rankers ke liye attractive scholarship tiers hain: 50,000 tak rank par 100% tuition fee waiver, 50,001-70,000 rank par 50%, 70,001-90,000 rank par 25%, aur 90,001-1,00,000 rank par 10% scholarship milti hai."
+  },
+  {
+    "source": "collegedunia.com",
+    "category": "scholarships",
+    "instruction": "What merit scholarships are available at PIET for 12th board marks?",
+    "output": "PIET provides merit-based tuition fee waivers for 12th standard PCM students scoring 85% and above, with scholarship concessions ranging from 10% to 30% of the tuition fee, alongside PIET QUEST and PAT (PIET Admission Test) scholarship tests."
+  },
+  {
+    "source": "collegedunia.com",
+    "category": "scholarships",
+    "instruction": "Does PIET provide sports scholarships for athletes?",
+    "output": "Yes, PIET awards sports scholarships ranging from 10% to 50% tuition fee concession for recognized state, national, and international level sports players across basketball, badminton, cricket, and athletics."
+  },
+  {
+    "source": "shiksha.com",
+    "category": "placements",
+    "instruction": "What are the placement highlights of PIET according to Shiksha.com?",
+    "output": "According to Shiksha.com, PIET has an outstanding placement track record with a highest package of Rs. 38 LPA and over 5,000+ placement offers. Top recruiters include Amazon, Google, TCS, Wipro, Capgemini, Accenture, Cognizant, Infosys, and HCL, supported by its Career Advancement Cell (CAC)."
+  },
+  {
+    "source": "shiksha.com",
+    "category": "reviews",
+    "instruction": "How is PIET rated by students on Shiksha and external education portals?",
+    "output": "On Shiksha.com, PIET holds a verified overall student rating of 4.0 out of 5 across 700+ student reviews, with high ratings for its modern infrastructure (4.2/5), dedicated faculty (4.1/5), and vibrant campus life and technical clubs."
+  },
+  {
+    "source": "shiksha.com",
+    "category": "cutoffs",
+    "instruction": "What is the cutoff rank for B.Tech CSE at PIET on Shiksha?",
+    "output": "For B.Tech Computer Science and Engineering, admissions are conducted via HSTES (Haryana State Technical Education Society) based on JEE Main scores. The general round cutoffs generally extend up to 8,00,000+ rank, with special Tuition Fee Waiver Scheme (TFWS) seats for top meritorious rankers."
+  },
+  {
+    "source": "careers360.com",
+    "category": "campus",
+    "instruction": "What are the campus infrastructure facilities at PIET Panipat according to Careers360?",
+    "output": "Careers360 highlights that PIET operates on a 20-acre lush green campus on GT Road, Samalkha, Panipat. Facilities include AICTE Idea Lab, central library with thousands of technical journals, multi-cuisine cafeterias, 24/7 Wi-Fi, air-conditioned auditoriums, sports grounds (basketball, tennis, badminton), gymnasium, and dedicated transport fleet across Delhi-NCR and Haryana."
+  },
+  {
+    "source": "careers360.com",
+    "category": "accreditation",
+    "instruction": "What accreditations and affiliations does PIET have on Careers360?",
+    "output": "PIET is accredited by NAAC with an 'A+' Grade, has NBA-accredited engineering programs, is approved by AICTE, New Delhi, and is permanently affiliated with Kurukshetra University, Kurukshetra."
+  },
+  {
+    "source": "careers360.com",
+    "category": "admissions",
+    "instruction": "What documents are required for admission at PIET as listed on Careers360?",
+    "output": "Documents required during PIET counseling and physical document verification include: 10th and 12th marksheets & certificates, Bachelor's degree certificate (for PG courses), JEE Main / CMAT / MAT scorecard, Migration certificate, Transfer certificate, Character certificate, Caste certificate (if applicable), Aadhaar Card, and passport-size photographs."
+  },
+  {
+    "source": "external_portals",
+    "category": "idea_lab",
+    "instruction": "What is the AICTE Idea Lab at PIET?",
+    "output": "PIET is one of the select elite institutions in India awarded an AICTE Idea Lab worth over Rs. 1 Crore. It is a 24/7 innovation and prototyping facility equipped with 3D printers, laser cutters, CNC machines, and embedded IoT testing benches for students to convert engineering ideas into real-world startup prototypes."
+  },
+  {
+    "source": "external_portals",
+    "category": "fests",
+    "instruction": "What are the major cultural and technical fests celebrated at PIET according to student reviews?",
+    "output": "PIET hosts 'Maestros' (its flagship annual cultural fest) and 'Ananya', featuring celebrity concerts, fashion shows, battle of bands, and tech hackathons that attract thousands of students from colleges across North India."
+  }
+]

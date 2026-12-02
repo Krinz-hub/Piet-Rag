@@ -12,11 +12,11 @@ This file captures the current state of `piet-rag` so an agent continuing on the
   - `piet-rag ingest` was started on an Apple M2 (8 GB RAM, CPU ONNX at ~15–16 chunks/s) and stopped mid-run so embedding of all **19,786 chunks** can run on the DGX GPU instead.
   - Therefore, **no `data/` index exists in git** (`.gitignore` excludes `data/` and `.venv/`).
 
-## 2. Dataset Dependency (Not in Git)
+## 2. Dataset (Bundled in Git)
 
-The raw dataset lives outside this repo (originally `../piet_dataset` on the Mac). Confirm its location on the DGX and set `PIET_DATASET_ROOT` (or update `paths.dataset_root` in `configs/rag.yaml`) if it is not at `../piet_dataset`.
+The 9 PIET corpus files required by RAG (~14 MB total) are bundled directly in `piet_dataset/` inside this repository (`paths.dataset_root: "./piet_dataset"` in `configs/rag.yaml`; override via `PIET_DATASET_ROOT` if needed).
 
-Expected files under `dataset_root`:
+Included files under `piet_dataset/`:
 - `piet_data/cleaned/BTech_Departments_Document.md` (curated markdown, 272 chunks)
 - `piet_data/cleaned/BTech_Vision_Mission_Document.md` (curated markdown)
 - `piet_data/cleaned/pages_clean.jsonl` (345 cleaned pages → 4,029 chunks)
@@ -52,9 +52,8 @@ Observed ingestion stats on this corpus before stopping:
    ```
    *(Verify `onnxruntime` reports `CUDAExecutionProvider`; if `fastembed` and `fastembed-gpu` conflict with `onnxruntime-gpu`, install `onnxruntime-gpu` cleanly in `.venv`.)*
 
-2. **Point to dataset & run ingestion:**
+2. **Run ingestion using the bundled `piet_dataset/`:**
    ```bash
-   export PIET_DATASET_ROOT=/path/to/piet_dataset   # if not ../piet_dataset
    .venv/bin/piet-rag ingest
    ```
 
