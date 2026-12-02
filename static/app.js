@@ -21,14 +21,6 @@
   const statusDot = document.getElementById("statusDot");
   const statusText = document.getElementById("statusText");
 
-  const sourcesPanel = document.getElementById("sourcesPanel");
-  const sourcesList = document.getElementById("sourcesList");
-  const sourcesSub = document.getElementById("sourcesSub");
-  const sourcesCount = document.getElementById("sourcesCount");
-  const sourcesToggleBtn = document.getElementById("sourcesToggleBtn");
-  const closeSourcesBtn = document.getElementById("closeSourcesBtn");
-  const drawerBackdrop = document.getElementById("drawerBackdrop");
-
   const THREADS_KEY = "piet_ai_threads_v1";
   const THEME_KEY = "piet_rag_theme";
   const API_BASE = (window.PIET_API_URL || "").replace(/\/+$/, "");
@@ -36,7 +28,6 @@
   const state = {
     threads: [],
     activeThreadId: null,
-    activeSources: [],
     isStreaming: false,
     abortController: null,
     health: { index_version: "", model: "" },
@@ -178,30 +169,18 @@
 
     if (!thread || !thread.turns.length) {
       welcomeCard.hidden = false;
-      sourcesToggleBtn.hidden = true;
-      closeSources();
       renderThreadList();
       return;
     }
 
     welcomeCard.hidden = true;
-    let lastSources = [];
     for (const turn of thread.turns) {
       createUserBubble(turn.question);
       const uiTurn = createAssistantTurn(turn.question);
       uiTurn.body.classList.remove("streaming-cursor");
-      renderFormattedText(uiTurn.body, turn.answer, turn.sources || [], (rank) => {
-        openSources(turn.sources || [], rank, `Sources for: "${turn.question.slice(0, 60)}"`);
-      });
-      attachTurnActions(uiTurn, turn.answer, turn.sources || [], turn.meta || {});
-      if (turn.sources && turn.sources.length) {
-        lastSources = turn.sources;
-      }
+      renderFormattedText(uiTurn.body, turn.answer);
+      attachTurnActions(uiTurn, turn.answer, turn.meta || {});
     }
-    state.activeSources = lastSources;
-    sourcesCount.textContent = String(lastSources.length);
-    sourcesToggleBtn.hidden = lastSources.length === 0;
-    renderSourcesList(lastSources);
     renderThreadList();
     scrollToBottom();
   }
@@ -211,13 +190,8 @@
       state.abortController.abort();
     }
     state.activeThreadId = null;
-    state.activeSources = [];
     messagesEl.querySelectorAll(".msg-row").forEach((el) => el.remove());
     welcomeCard.hidden = false;
-    sourcesToggleBtn.hidden = true;
-    sourcesCount.textContent = "0";
-    renderSourcesList([]);
-    closeSources();
     renderThreadList();
     queryInput.focus();
   }
@@ -245,90 +219,15 @@
     }
   }
 
-  function openSources(sources, highlightRank = null, subtitle = null) {
-    if (sources) {
-      state.activeSources = sources;
-      renderSourcesList(sources);
-      sourcesToggleBtn.hidden = sources.length === 0;
-    }
-    if (subtitle) {
-      sourcesSub.textContent = subtitle;
-    }
-    sourcesPanel.hidden = false;
-    sourcesToggleBtn.setAttribute("aria-expanded", "true");
-    if (isMobile()) {
-      drawerBackdrop.hidden = false;
-    }
-    if (highlightRank !== null) {
-      const card = document.getElementById(`source-card-${highlightRank}`);
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        card.classList.add("highlight");
-        setTimeout(() => card.classList.remove("highlight"), 1600);
-      }
-    }
+  function stripInlineCitations(text) {
+    return text
+      .replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, "")
+      .replace(/[ \t]+([.,!?;:])/g, "$1")
+      .replace(/[ \t]{2,}/g, " ");
   }
 
-  function closeSources() {
-    sourcesPanel.hidden = true;
-    drawerBackdrop.hidden = true;
-    sourcesToggleBtn.setAttribute("aria-expanded", "false");
-  }
-
-  sourcesToggleBtn.addEventListener("click", () => {
-    if (sourcesPanel.hidden) {
-      openSources(state.activeSources);
-    } else {
-      closeSources();
-    }
-  });
-  closeSourcesBtn.addEventListener("click", closeSources);
-  drawerBackdrop.addEventListener("click", closeSources);
-
-  function renderSourcesList(sources) {
-    sourcesCount.textContent = String(sources.length);
-    sourcesList.innerHTML = "";
-    if (!sources.length) {
-      const empty = document.createElement("p");
-      empty.className = "sources-sub";
-      empty.textContent = "No sources loaded for this answer.";
-      sourcesList.appendChild(empty);
-      return;
-    }
-    for (const s of sources) {
-      const card = document.createElement("article");
-      card.className = "source-card";
-      card.id = `source-card-${s.rank}`;
-
-      const title = document.createElement("div");
-      title.className = "source-title";
-      title.textContent = `[${s.rank}] ${s.title || "PIET Source"}`;
-      card.appendChild(title);
-
-      let cleanText = (s.text || s.snippet || "").trim();
-      if (cleanText.startsWith("[") && cleanText.includes("\n")) {
-        cleanText = cleanText.split("\n").slice(1).join("\n").trim();
-      }
-      const snippet = document.createElement("div");
-      snippet.className = "source-snippet";
-      snippet.textContent = cleanText;
-      card.appendChild(snippet);
-
-      if (s.url && /^https?:\/\//i.test(s.url)) {
-        const link = document.createElement("a");
-        link.className = "source-url";
-        link.href = s.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = s.url;
-        card.appendChild(link);
-      }
-      sourcesList.appendChild(card);
-    }
-  }
-
-  function appendInlineRichText(parent, text, sources, onCiteClick) {
-    const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\[\d+\])/g;
+  function appendInlineRichText(parent, text) {
+    const pattern = /(\*\*[^*]+\*\*|`[^`]+`)/g;
     let lastIdx = 0;
     let match;
     while ((match = pattern.exec(text)) !== null) {
@@ -344,20 +243,6 @@
         const code = document.createElement("code");
         code.textContent = token.slice(1, -1);
         parent.appendChild(code);
-      } else if (/^\[\d+\]$/.test(token)) {
-        const rank = Number(token.slice(1, -1));
-        const hasSource = sources && sources.some((s) => s.rank === rank);
-        if (hasSource) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "cite-btn";
-          btn.textContent = token;
-          btn.title = `View source ${rank}`;
-          btn.addEventListener("click", () => onCiteClick(rank));
-          parent.appendChild(btn);
-        } else {
-          parent.appendChild(document.createTextNode(token));
-        }
       }
       lastIdx = pattern.lastIndex;
     }
@@ -366,9 +251,9 @@
     }
   }
 
-  function renderFormattedText(container, text, sources, onCiteClick) {
+  function renderFormattedText(container, text) {
     container.innerHTML = "";
-    const lines = text.split(/\r?\n/);
+    const lines = stripInlineCitations(text).split(/\r?\n/);
     let ul = null;
 
     for (const rawLine of lines) {
@@ -384,12 +269,12 @@
           container.appendChild(ul);
         }
         const li = document.createElement("li");
-        appendInlineRichText(li, bulletMatch[1], sources, onCiteClick);
+        appendInlineRichText(li, bulletMatch[1]);
         ul.appendChild(li);
       } else {
         ul = null;
         const p = document.createElement("p");
-        appendInlineRichText(p, line, sources, onCiteClick);
+        appendInlineRichText(p, line);
         container.appendChild(p);
       }
     }
@@ -440,7 +325,7 @@
     return { row, bubble, queueNote, body, actions, questionText };
   }
 
-  function attachTurnActions(turn, answerText, sources, metaDone) {
+  function attachTurnActions(turn, answerText, metaDone) {
     const { actions } = turn;
     actions.innerHTML = "";
     actions.hidden = false;
@@ -451,7 +336,7 @@
     copyBtn.textContent = "Copy";
     copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(answerText);
+        await navigator.clipboard.writeText(stripInlineCitations(answerText));
         copyBtn.textContent = "Copied";
         setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
       } catch (_) {
@@ -526,17 +411,6 @@
 
     actions.appendChild(upBtn);
     actions.appendChild(downBtn);
-
-    if (sources.length) {
-      const srcBtn = document.createElement("button");
-      srcBtn.type = "button";
-      srcBtn.className = "act-btn";
-      srcBtn.textContent = `Sources (${sources.length})`;
-      srcBtn.addEventListener("click", () => {
-        openSources(sources, null, `Sources for: "${turn.questionText.slice(0, 60)}"`);
-      });
-      actions.appendChild(srcBtn);
-    }
   }
 
   function setStreamingUI(streaming) {
@@ -569,7 +443,6 @@
     state.abortController = new AbortController();
     setStreamingUI(true);
 
-    let sources = [];
     let answerSoFar = "";
     let donePayload = {};
 
@@ -612,18 +485,10 @@
           if (evName === "queue") {
             turn.queueNote.textContent = payload.message || `You are #${payload.position} in line...`;
             turn.queueNote.hidden = false;
-          } else if (evName === "citations") {
-            sources = payload.sources || [];
-            state.activeSources = sources;
-            renderSourcesList(sources);
-            sourcesToggleBtn.hidden = sources.length === 0;
-            sourcesSub.textContent = `Sources for: "${query.slice(0, 60)}"`;
           } else if (evName === "token") {
             turn.queueNote.hidden = true;
             answerSoFar += payload.text || "";
-            renderFormattedText(turn.body, answerSoFar, sources, (rank) => {
-              openSources(sources, rank, `Sources for: "${query.slice(0, 60)}"`);
-            });
+            renderFormattedText(turn.body, answerSoFar);
             scrollToBottom();
           } else if (evName === "done") {
             donePayload = payload;
@@ -638,18 +503,15 @@
       if (!answerSoFar) {
         answerSoFar = "No response received.";
       }
-      renderFormattedText(turn.body, answerSoFar, sources, (rank) => {
-        openSources(sources, rank, `Sources for: "${query.slice(0, 60)}"`);
-      });
+      renderFormattedText(turn.body, answerSoFar);
 
       thread.turns.push({
         question: query,
         answer: answerSoFar,
-        sources,
         meta: donePayload,
       });
       saveThreads();
-      attachTurnActions(turn, answerSoFar, sources, donePayload);
+      attachTurnActions(turn, answerSoFar, donePayload);
     } catch (err) {
       turn.body.classList.remove("streaming-cursor");
       if (err.name === "AbortError") {
