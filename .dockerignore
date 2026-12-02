@@ -1,0 +1,14 @@
+.venv/
+.git/
+.github/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+data_live/
+logs/
+feedback_data/
+reports/
+.env
+.DS_Store
+*.log

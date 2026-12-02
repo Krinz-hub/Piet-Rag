@@ -66,3 +66,17 @@ def test_hybrid_retriever_and_extractive_answer(tmp_path: Path) -> None:
     assert gen.backend_used == "extractive"
     assert "80,000" in gen.answer
     assert "[1]" in gen.answer
+
+
+def test_tokenize_filters_english_and_hinglish_stopwords() -> None:
+    from piet_rag.retriever import tokenize
+
+    toks = tokenize("PIET me transport aur bus ki fees kya hai?")
+    assert "transport" in toks
+    assert "bus" in toks
+    assert "fees" in toks
+    assert "kya" not in toks
+    assert "hai" not in toks
+    assert "aur" not in toks
+    # All-stopword fallback keeps original tokens rather than returning empty
+    assert tokenize("What is it?") == ["what", "is", "it"]

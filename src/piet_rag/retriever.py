@@ -16,10 +16,29 @@ from piet_rag.store import RagStore
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
+# Filter English/Hinglish function words and corpus-ubiquitous terms so rare
+# Hinglish particles do not get inflated IDF scores in an English-heavy corpus.
+_STOPWORDS = frozenset({
+    "a", "an", "the", "is", "are", "am", "was", "were", "be", "been", "being",
+    "in", "on", "at", "to", "for", "of", "with", "by", "from", "as", "into",
+    "and", "or", "but", "if", "so", "than", "that", "this", "these", "those",
+    "it", "its", "what", "which", "who", "whom", "whose", "where", "when", "why", "how",
+    "do", "does", "did", "has", "have", "had", "can", "could", "will", "would", "shall", "should",
+    "mein", "mai", "main", "ka", "ki", "ke", "ko", "se", "par", "pe", "tak",
+    "hai", "hain", "tha", "thi", "ho", "hota", "hoti", "hote", "hua",
+    "kya", "kaun", "kahan", "kab", "kaise", "kyu", "kyon", "kitna", "kitni", "kitne",
+    "aur", "ya", "bhi", "hi", "toh", "liye", "batao", "bataiye", "bare", "baare",
+    "kar", "karna", "karke", "sakte", "sakta", "sakti", "wala", "wali", "wale",
+    "apne", "apna", "apni", "yeh", "ye", "woh", "wo", "kis", "kisi", "koi",
+    "piet", "panipat", "college", "institute",
+})
+
 
 def tokenize(text: str) -> list[str]:
-    """Simple lowercase alphanumeric tokenizer for BM25."""
-    return _TOKEN_RE.findall(text.lower())
+    """Lowercase alphanumeric tokenizer with English/Hinglish stopword filtering for BM25."""
+    tokens = _TOKEN_RE.findall(text.lower())
+    filtered = [t for t in tokens if t not in _STOPWORDS]
+    return filtered or tokens
 
 
 @dataclass

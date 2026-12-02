@@ -83,6 +83,7 @@ def _call_ollama(query: str, context: str, cfg: LLMConfig) -> str:
     payload = {
         "model": cfg.ollama_model,
         "stream": False,
+        "think": False,
         "options": {"temperature": cfg.temperature, "num_predict": cfg.max_tokens},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -93,9 +94,15 @@ def _call_ollama(query: str, context: str, cfg: LLMConfig) -> str:
         ],
     }
     resp = httpx.post(url, json=payload, timeout=cfg.timeout_seconds)
+    if resp.status_code == 400:
+        payload.pop("think", None)
+        resp = httpx.post(url, json=payload, timeout=cfg.timeout_seconds)
     resp.raise_for_status()
     data = resp.json()
-    return data["message"]["content"].strip()
+    content = data["message"]["content"].strip()
+    if not content:
+        raise ValueError("Empty response content from Ollama")
+    return content
 
 
 def _call_openai(query: str, context: str, cfg: LLMConfig, api_key: str) -> str:

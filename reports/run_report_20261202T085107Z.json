@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-12-02T08:51:07.751445+00:00",
+  "git_commit": "918322e",
+  "ollama_model": "qwen3.6:35b-a3b",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_settings": {
+    "chunk_size_chars": 1100,
+    "chunk_overlap_chars": 180,
+    "min_chunk_chars": 60
+  },
+  "index_version": "data_v2",
+  "eval_scores": {
+    "top_k": 5,
+    "hits": 13,
+    "total_probes": 13,
+    "hit_at_k": 1.0,
+    "avg_faithfulness": null,
+    "avg_relevance": null,
+    "passed": true,
+    "thresholds": {
+      "min_hit_at_5": 0.9,
+      "min_faithfulness": 3.5,
+      "min_relevance": 3.5
+    }
+  },
+  "probes": [
+    {
+      "question": "What is the 2026-27 annual B.Tech fee at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 608.29,
+      "top_source": "PIET ki 2026-27 B.Tech, B.Tech CSE specializations aur M.Tech fees kitni hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is DP Sir at PIET and what is his email?",
+      "hit_at_k": true,
+      "retrieval_ms": 35.18,
+      "top_source": "Prof. (Dr.) Devendra Prasad (Professor & Head)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the HOD of CSE at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 28.73,
+      "top_source": "Dr. Suresh Chand Gupta (Professor & Head)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What are the hostel fees at PIET Panipat?",
+      "hit_at_k": true,
+      "retrieval_ms": 7.41,
+      "top_source": "collegedunia.com: What are the hostel fees at PIET Panipat according to Collegedunia?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me hostel ka kya kharcha hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 9.95,
+      "top_source": "collegedunia.com: PIET me hostel ka kya kharcha hai standard aur AC room ka?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me transport ya bus facility aur fees kya hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 14.61,
+      "top_source": "PIET ki 2026-27 bus transport fees aur AC bus routes kaun-kaun se hain?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Which programs at PIET are NBA accredited?",
+      "hit_at_k": true,
+      "retrieval_ms": 28.57,
+      "top_source": "careers360.com: What accreditations and affiliations does PIET have on Careers360?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What scholarships does PIET offer based on JEE Main ranks?",
+      "hit_at_k": true,
+      "retrieval_ms": 35.11,
+      "top_source": "collegedunia.com: What scholarships are offered at PIET based on JEE Main ranks according to Colle",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the highest placement package and top recruiters at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 15.5,
+      "top_source": "shiksha.com: What are the placement highlights of PIET according to Shiksha.com?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me placement ke liye consent rules kya hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 11.43,
+      "top_source": "PIET me placement highlights, highest package aur average package kitna hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is AICTE IDEA Lab at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 29.05,
+      "top_source": "external_portals: What is the AICTE Idea Lab at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Where is PIET located and when was it established?",
+      "hit_at_k": true,
+      "retrieval_ms": 7.3,
+      "top_source": "What is the full form and location of PIET College?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the head of institution or director of PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 10.69,
+      "top_source": "Who are the Director, Dean, and Governing Body members of PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    }
+  ]
+}

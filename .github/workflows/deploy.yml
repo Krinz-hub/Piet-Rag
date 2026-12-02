@@ -1,0 +1,109 @@
+name: Deploy PIET RAG (DGX Self-Hosted)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: piet-rag-deploy
+  cancel-in-progress: false
+
+jobs:
+  test-eval-deploy:
+    runs-on: self-hosted
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Python venv and dependencies
+        run: |
+          if [[ ! -x .venv/bin/python ]]; then
+            python3 -m venv .venv
+            .venv/bin/pip install --upgrade pip
+            .venv/bin/pip install -e ".[gpu]" pytest
+            .venv/bin/pip uninstall -y onnxruntime || true
+            .venv/bin/pip install --force-reinstall --no-deps onnxruntime-gpu
+          fi
+
+      - name: Run unit tests (pytest)
+        run: .venv/bin/pytest -v
+
+      - name: Run eval gate (Hit@5 + run report)
+        run: |
+          if [[ -e data_live ]]; then
+            .venv/bin/piet-rag eval --top-k 5 --report
+          else
+            echo "data_live symlink not found; building initial data_v1..."
+            .venv/bin/piet-rag index ingest --version data_v1 --switch
+            .venv/bin/piet-rag eval --top-k 5 --report
+          fi
+
+      - name: Record previous image tag and index version for rollback
+        id: prev
+        run: |
+          PREV_IMG=$(docker inspect --format='{{.Config.Image}}' piet-rag 2>/dev/null || echo "")
+          PREV_IDX=$(basename "$(readlink -f data_live 2>/dev/null || echo "")" 2>/dev/null || echo "")
+          echo "prev_image=${PREV_IMG}" >> "$GITHUB_OUTPUT"
+          echo "prev_index=${PREV_IDX}" >> "$GITHUB_OUTPUT"
+          echo "Previous image='${PREV_IMG}', index='${PREV_IDX}'"
+
+      - name: Build Docker image tagged with commit SHA
+        run: |
+          docker build -t "piet-rag:${{ github.sha }}" -t "piet-rag:latest" .
+
+      - name: Deploy via Docker Compose
+        id: deploy
+        run: |
+          set -a
+          [[ -f .env ]] && source .env
+          set +a
+          export PIET_RAG_IMAGE="piet-rag:${{ github.sha }}"
+          COMPOSE_PROFILES=""
+          if [[ -n "${CLOUDFLARE_TUNNEL_TOKEN:-}" ]]; then
+            COMPOSE_PROFILES="--profile tunnel"
+          fi
+          docker compose $COMPOSE_PROFILES up -d --no-build
+
+      - name: Smoke test /health and /chat SSE
+        id: smoke
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8010/health | grep -q '"status":"ok"'; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8010/health | grep -q '"status":"ok"'
+          CHAT_OUT=$(curl -fsSN -X POST http://127.0.0.1:8010/chat \
+            -H "Content-Type: application/json" \
+            -d '{"query":"Who is DP Sir at PIET?"}')
+          echo "$CHAT_OUT" | grep -q "event: done"
+          echo "Smoke test passed."
+
+      - name: Automatic rollback on deploy/smoke failure
+        if: failure() && (steps.deploy.outcome == 'success' || steps.smoke.outcome == 'failure')
+        run: |
+          PREV_IMG="${{ steps.prev.outputs.prev_image }}"
+          PREV_IDX="${{ steps.prev.outputs.prev_index }}"
+          echo "Rolling back to image='${PREV_IMG}', index='${PREV_IDX}'..."
+          if [[ -n "$PREV_IDX" && -d "data/versions/$PREV_IDX" ]]; then
+            .venv/bin/piet-rag index switch "$PREV_IDX"
+          fi
+          if [[ -n "$PREV_IMG" ]]; then
+            set -a
+            [[ -f .env ]] && source .env
+            set +a
+            export PIET_RAG_IMAGE="$PREV_IMG"
+            COMPOSE_PROFILES=""
+            if [[ -n "${CLOUDFLARE_TUNNEL_TOKEN:-}" ]]; then
+              COMPOSE_PROFILES="--profile tunnel"
+            fi
+            docker compose $COMPOSE_PROFILES up -d --no-build
+            curl -fsS http://127.0.0.1:8010/health
+          else
+            echo "No previous container image recorded; stopping broken piet-rag container."
+            docker compose stop piet-rag || true
+          fi

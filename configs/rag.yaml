@@ -2,7 +2,7 @@
 
 paths:
   dataset_root: "./piet_dataset"
-  index_dir: "./data"
+  index_dir: "./data_live"
 
 sources:
   pages_jsonl: "piet_data/cleaned/pages_clean.jsonl"
@@ -47,9 +47,47 @@ llm:
   # "auto" tries Ollama first (if reachable), then OpenAI env key, else extractive fallback.
   backend: "auto"
   ollama_url: "http://127.0.0.1:11434"
-  ollama_model: "qwen2.5-coder:7b"
+  ollama_model: "qwen3.6:35b-a3b"
   openai_base_url: "https://api.openai.com/v1"
   openai_model: "gpt-4o-mini"
   temperature: 0.2
   max_tokens: 700
   timeout_seconds: 60.0
+  max_concurrent_generations: 4
+  max_queue_size: 20
+  fallback_ollama_model: ""
+  fallback_queue_threshold: 4
+
+server:
+  host: "127.0.0.1"
+  port: 8010
+  cors_origins:
+    - "http://127.0.0.1:8010"
+    - "http://localhost:8010"
+  max_query_chars: 1000
+  max_history_turns: 4
+  max_history_turn_chars: 1500
+  max_comment_chars: 1000
+
+rate_limit:
+  enabled: true
+  requests_per_minute: 30
+
+cache:
+  enabled: true
+  ttl_seconds: 900
+  max_entries: 512
+
+logging:
+  log_dir: "./logs"
+  retention_days: 14
+  level: "INFO"
+
+feedback:
+  db_path: "./feedback_data/feedback.db"
+
+eval:
+  golden_path: "./eval/golden.json"
+  min_hit_at_5: 0.90
+  min_faithfulness: 3.5
+  min_relevance: 3.5

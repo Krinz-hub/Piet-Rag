@@ -1,0 +1,80 @@
+[
+  {
+    "question": "What is the 2026-27 annual B.Tech fee at PIET?",
+    "expected_answer": "For 2026-27, B.Tech / B.Tech (LEET) total annual fee is Rs. 1,80,000 (Tuition Rs. 1,36,000); B.Tech CSE specializations (AI & DS, Cyber Security, AI & ML) are Rs. 2,00,000 (Tuition Rs. 1,48,000); B.Tech Honors is Rs. 2,10,000 (Tuition Rs. 1,55,000). Earlier/1st-year fee notices also list Rs. 1,19,200 (Tuition Rs. 1,12,800 + Student Fund Rs. 6,400).",
+    "expected_source": "domain_qa / fees_2026_27",
+    "needles": ["1,19,200", "119200", "1,36,000", "tuition"]
+  },
+  {
+    "question": "Who is DP Sir at PIET and what is his email?",
+    "expected_answer": "DP Sir is Prof. (Dr.) Devendra Prasad, Professor & Head of CSE (AI & ML) at PIET. His email is prasad.cse@piet.co.in.",
+    "expected_source": "faculty_persona",
+    "needles": ["devendra prasad", "prasad.cse@piet.co.in"]
+  },
+  {
+    "question": "Who is the HOD of CSE at PIET?",
+    "expected_answer": "Dr. Suresh Chand Gupta is Professor & Head (HOD) of the CSE department at PIET (email: hod.cse@piet.co.in).",
+    "expected_source": "faculty_persona",
+    "needles": ["suresh chand gupta", "hod.cse@piet.co.in"]
+  },
+  {
+    "question": "What are the hostel fees at PIET Panipat?",
+    "expected_answer": "Annual hostel fees range from Rs. 80,000-82,000 (4-sharing standard) up to Rs. 1,40,000-1,45,000 (2-sharing AC), with attached bathroom options in the girls hostel carrying an additional Rs. 8,000/year.",
+    "expected_source": "external_portal / fees_2026_27",
+    "needles": ["80,000", "82,000", "1,40,000", "hostel"]
+  },
+  {
+    "question": "PIET me hostel ka kya kharcha hai?",
+    "expected_answer": "PIET me hostel charges room sharing aur AC ke hisaab se Rs. 82,000 (4-sharing standard) se Rs. 1,45,000 (2-sharing AC) per year tak hain.",
+    "expected_source": "external_portal / fees_2026_27",
+    "needles": ["82,000", "92,000", "hostel"]
+  },
+  {
+    "question": "PIET me transport ya bus facility aur fees kya hai?",
+    "expected_answer": "PIET Delhi NCR aur Haryana routes (Panipat, Karnal, Sonipat, Delhi) ke liye AC aur deluxe bus service provide karta hai.",
+    "expected_source": "domain_qa / transport_2026_27",
+    "needles": ["bus", "transport", "delhi"]
+  },
+  {
+    "question": "Which programs at PIET are NBA accredited?",
+    "expected_answer": "PIET's B.Tech CSE, B.Tech ECE, and MBA programs hold NBA accreditation.",
+    "expected_source": "external_portal / accreditation",
+    "needles": ["nba", "cse", "ece", "mba"]
+  },
+  {
+    "question": "What scholarships does PIET offer based on JEE Main ranks?",
+    "expected_answer": "PIET offers merit scholarships based on JEE Main ranks, including up to 100% tuition fee waiver for top ranks and Rs. 50,000+ slabs.",
+    "expected_source": "external_portal / scholarships",
+    "needles": ["50,000", "100%", "jee"]
+  },
+  {
+    "question": "What is the highest placement package and top recruiters at PIET?",
+    "expected_answer": "Top recruiters at PIET include Amazon, Microsoft, TCS, Infosys, and Wipro, with highest packages reported up to 38-54 LPA.",
+    "expected_source": "external_portal / placements",
+    "needles": ["lpa", "amazon", "microsoft"]
+  },
+  {
+    "question": "PIET me placement ke liye consent rules kya hain?",
+    "expected_answer": "Placement drive ke liye consent dene ke baad student ko selection process me appear hona mandatory hota hai; bina valid reason ke absent hone par placement policy penalties lagti hain.",
+    "expected_source": "webpage / placement",
+    "needles": ["consent", "placement"]
+  },
+  {
+    "question": "What is AICTE IDEA Lab at PIET?",
+    "expected_answer": "PIET is one of the select institutions awarded the AICTE IDEA Lab for prototyping, 3D printing, IoT, and interdisciplinary innovation.",
+    "expected_source": "external_portal / idea_lab",
+    "needles": ["idea lab", "aicte"]
+  },
+  {
+    "question": "Where is PIET located and when was it established?",
+    "expected_answer": "PIET was established in 2006 and is located at 70th Milestone, G.T. Road (NH-44), Samalkha, Panipat, Haryana 132102.",
+    "expected_source": "domain_qa / overview",
+    "needles": ["2006", "samalkha", "132102"]
+  },
+  {
+    "question": "Who is the head of institution or director of PIET?",
+    "expected_answer": "Prof. (Dr.) Shakti Kumar serves as the Director / Head of Institution at PIET.",
+    "expected_source": "domain_qa / leadership",
+    "needles": ["shakti", "director"]
+  }
+]

@@ -1,0 +1,6 @@
+# Example crontab entry for nightly PIET RAG re-ingest at 02:30 AM.
+# Install with: crontab -e
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+30 2 * * * /home/piet/Documents/dev/pietrag/Piet-Rag/scripts/nightly_reingest.sh >> /home/piet/Documents/dev/pietrag/Piet-Rag/logs/nightly_reingest.log 2>&1

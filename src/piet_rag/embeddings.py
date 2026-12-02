@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import site
 from typing import Callable, Iterable, Sequence
 
 import numpy as np
@@ -17,10 +19,29 @@ def _l2_normalize(vectors: np.ndarray) -> np.ndarray:
     return (vectors / norms).astype(np.float32)
 
 
+def _preload_cuda_libs() -> None:
+    """Ensure ONNX Runtime CUDA/cuDNN shared libraries are discoverable."""
+    preload = getattr(ort, "preload_dlls", None)
+    if preload is None:
+        return
+    try:
+        preload()
+    except Exception:
+        pass
+    # Also check user site-packages (e.g., system PyTorch's nvidia/cudnn/lib on DGX).
+    user_cudnn = Path(site.getusersitepackages()) / "nvidia" / "cudnn" / "lib"
+    if user_cudnn.is_dir():
+        try:
+            preload(cuda=False, cudnn=True, directory=str(user_cudnn))
+        except Exception:
+            pass
+
+
 def _select_providers() -> list[str] | None:
     """Prefer CUDA on GPU hosts (e.g. DGX), otherwise let FastEmbed use CPU."""
     avail = ort.get_available_providers()
     if "CUDAExecutionProvider" in avail:
+        _preload_cuda_libs()
         return ["CUDAExecutionProvider", "CPUExecutionProvider"]
     return None
 

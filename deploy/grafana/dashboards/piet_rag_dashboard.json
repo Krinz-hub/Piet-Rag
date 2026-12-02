@@ -1,0 +1,85 @@
+{
+  "title": "PIET RAG Production & Drift Dashboard",
+  "uid": "piet-rag-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Request Rate by Endpoint & Status",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum by (endpoint, status) (rate(piet_rag_requests_total[5m]))",
+          "legendFormat": "{{endpoint}} ({{status}})"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Request Latency p50 & p95 (seconds)",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (le, endpoint) (rate(piet_rag_request_latency_seconds_bucket{endpoint=~\"/chat|/query\"}[5m])))",
+          "legendFormat": "p50 {{endpoint}}"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(piet_rag_request_latency_seconds_bucket{endpoint=~\"/chat|/query\"}[5m])))",
+          "legendFormat": "p95 {{endpoint}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Queue Length & Cache Hit Rate",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "piet_rag_queue_length",
+          "legendFormat": "Queue Length"
+        },
+        {
+          "expr": "sum(rate(piet_rag_cache_events_total{result=\"hit\"}[5m])) / clamp_min(sum(rate(piet_rag_cache_events_total[5m])), 1e-6)",
+          "legendFormat": "Cache Hit Ratio"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Drift: 'I Don't Know' Rate & Thumbs-Down Rate",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(piet_rag_idk_responses_total[15m])) / clamp_min(sum(rate(piet_rag_answered_responses_total[15m])), 1e-6)",
+          "legendFormat": "IDK Rate (15m)"
+        },
+        {
+          "expr": "piet_rag_idk_rate",
+          "legendFormat": "Cumulative IDK Rate"
+        },
+        {
+          "expr": "piet_rag_feedback_stored{rating=\"down\"} / clamp_min(piet_rag_feedback_stored{rating=\"up\"} + piet_rag_feedback_stored{rating=\"down\"}, 1)",
+          "legendFormat": "Thumbs-Down Share"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Stored Feedback Counts",
+      "gridPos": {"x": 0, "y": 16, "w": 12, "h": 6},
+      "targets": [
+        {
+          "expr": "piet_rag_feedback_stored",
+          "legendFormat": "{{rating}}"
+        }
+      ]
+    }
+  ]
+}
