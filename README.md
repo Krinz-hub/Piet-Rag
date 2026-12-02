@@ -109,10 +109,11 @@ To host the static UI (`static/`) for free on **Vercel** while keeping the GPU R
    CORS_ORIGIN_REGEX=^https://.*\.vercel\.app$
    ```
 2. **Import the GitHub repo into Vercel** (Free Hobby plan):
-   - Vercel automatically picks up [vercel.json](vercel.json) (`outputDirectory: "static"`).
+   - Set **Root Directory** to **`static`** (this prevents Vercel from auto-detecting `pyproject.toml` as a Python FastAPI deployment).
+   - Vercel automatically picks up [static/vercel.json](static/vercel.json).
    - Add one Environment Variable in Vercel Project Settings:
      - `PIET_API_URL` = `https://your-dgx-tunnel-url` (no trailing slash)
-   - Deploy. Vercel's build command writes `static/config.js` with `window.PIET_API_URL` so the chat UI streams SSE directly from your DGX backend.
+   - Deploy. Vercel's build command writes `config.js` with `window.PIET_API_URL` so the chat UI streams SSE directly from your DGX backend.
 
 ---
 

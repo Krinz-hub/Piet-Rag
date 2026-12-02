@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "node -e 'require(\"fs\").writeFileSync(\"static/config.js\", \"window.PIET_API_URL=\" + JSON.stringify(process.env.PIET_API_URL || \"\") + \";\\n\")'",
   "outputDirectory": "static",
   "rewrites": [
