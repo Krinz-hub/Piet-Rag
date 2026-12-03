@@ -572,6 +572,33 @@
     sendBtn.setAttribute("aria-label", streaming ? "Stop generating" : "Send message");
   }
 
+  const SERVER_DOWN_MESSAGE =
+    "Thanks for your query! The PIET AI server is currently down or offline. Please try again later. (404)";
+
+  function isServerDownResponse(status, errData) {
+    if ([404, 502, 504].includes(status) || (status >= 520 && status <= 530)) {
+      return true;
+    }
+    if (status === 503 && !(errData && errData.detail)) {
+      return true;
+    }
+    return false;
+  }
+
+  function isNetworkFailure(err) {
+    if (!err || err.name === "AbortError") return false;
+    if (err.isServerDown) return true;
+    const msg = String(err.message || "").toLowerCase();
+    return (
+      err.name === "TypeError" ||
+      msg.includes("failed to fetch") ||
+      msg.includes("networkerror") ||
+      msg.includes("network error") ||
+      msg.includes("load failed") ||
+      msg.includes("fetch")
+    );
+  }
+
   async function sendQuery(rawText) {
     const query = rawText.trim();
     if (!query || state.isStreaming) return;
@@ -609,8 +636,13 @@
       });
 
       if (!resp.ok) {
-        const errData = await resp.json().catch(() => ({}));
-        throw new Error(errData.detail || `HTTP ${resp.status}`);
+        const errData = await resp.json().catch(() => null);
+        if (isServerDownResponse(resp.status, errData)) {
+          const e = new Error(SERVER_DOWN_MESSAGE);
+          e.isServerDown = true;
+          throw e;
+        }
+        throw new Error((errData && errData.detail) || `HTTP ${resp.status}`);
       }
 
       const reader = resp.body.getReader();
@@ -679,6 +711,10 @@
       turn.body.classList.remove("streaming-cursor");
       if (err.name === "AbortError") {
         turn.body.textContent = answerSoFar || "(Stopped)";
+      } else if (isNetworkFailure(err)) {
+        statusDot.className = "status-dot err";
+        statusText.textContent = "Offline";
+        renderFormattedText(turn.body, SERVER_DOWN_MESSAGE);
       } else {
         turn.body.textContent = `Error: ${err.message}`;
       }
@@ -761,11 +797,16 @@
             source: "chat_form",
           }),
         });
-        const data = await resp.json().catch(() => ({}));
+        const data = await resp.json().catch(() => null);
         if (!resp.ok) {
-          throw new Error(data.detail || `HTTP ${resp.status}`);
+          if (isServerDownResponse(resp.status, data)) {
+            const e = new Error(SERVER_DOWN_MESSAGE);
+            e.isServerDown = true;
+            throw e;
+          }
+          throw new Error((data && data.detail) || `HTTP ${resp.status}`);
         }
-        leadStatus.textContent = `✓ ${data.message || "Saved to Excel sheet."}`;
+        leadStatus.textContent = `✓ ${(data && data.message) || "Saved to Excel sheet."}`;
         leadStatus.className = "lead-status ok";
         leadStatus.hidden = false;
         leadForm.reset();
@@ -774,7 +815,7 @@
           if (leadStatus) leadStatus.hidden = true;
         }, 2200);
       } catch (err) {
-        leadStatus.textContent = `Error: ${err.message}`;
+        leadStatus.textContent = isNetworkFailure(err) ? SERVER_DOWN_MESSAGE : `Error: ${err.message}`;
         leadStatus.className = "lead-status err";
         leadStatus.hidden = false;
       } finally {
