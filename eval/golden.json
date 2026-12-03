@@ -3,78 +3,586 @@
     "question": "What is the 2026-27 annual B.Tech fee at PIET?",
     "expected_answer": "For 2026-27, B.Tech / B.Tech (LEET) total annual fee is Rs. 1,80,000 (Tuition Rs. 1,36,000); B.Tech CSE specializations (AI & DS, Cyber Security, AI & ML) are Rs. 2,00,000 (Tuition Rs. 1,48,000); B.Tech Honors is Rs. 2,10,000 (Tuition Rs. 1,55,000). Earlier/1st-year fee notices also list Rs. 1,19,200 (Tuition Rs. 1,12,800 + Student Fund Rs. 6,400).",
     "expected_source": "domain_qa / fees_2026_27",
-    "needles": ["1,19,200", "119200", "1,36,000", "tuition"]
+    "needles": [
+      "1,19,200",
+      "119200",
+      "1,36,000",
+      "tuition"
+    ]
   },
   {
     "question": "Who is DP Sir at PIET and what is his email?",
     "expected_answer": "DP Sir is Prof. (Dr.) Devendra Prasad, Professor & Head of CSE (AI & ML) at PIET. His email is prasad.cse@piet.co.in.",
     "expected_source": "faculty_persona",
-    "needles": ["devendra prasad", "prasad.cse@piet.co.in"]
+    "needles": [
+      "devendra prasad",
+      "prasad.cse@piet.co.in"
+    ]
   },
   {
     "question": "Who is the HOD of CSE at PIET?",
     "expected_answer": "Dr. Suresh Chand Gupta is Professor & Head (HOD) of the CSE department at PIET (email: hod.cse@piet.co.in).",
     "expected_source": "faculty_persona",
-    "needles": ["suresh chand gupta", "hod.cse@piet.co.in"]
+    "needles": [
+      "suresh chand gupta",
+      "hod.cse@piet.co.in"
+    ]
   },
   {
     "question": "What are the hostel fees at PIET Panipat?",
     "expected_answer": "Annual hostel fees range from Rs. 80,000-82,000 (4-sharing standard) up to Rs. 1,40,000-1,45,000 (2-sharing AC), with attached bathroom options in the girls hostel carrying an additional Rs. 8,000/year.",
     "expected_source": "external_portal / fees_2026_27",
-    "needles": ["80,000", "82,000", "1,40,000", "hostel"]
+    "needles": [
+      "80,000",
+      "82,000",
+      "1,40,000",
+      "hostel"
+    ]
   },
   {
     "question": "PIET me hostel ka kya kharcha hai?",
     "expected_answer": "PIET me hostel charges room sharing aur AC ke hisaab se Rs. 82,000 (4-sharing standard) se Rs. 1,45,000 (2-sharing AC) per year tak hain.",
     "expected_source": "external_portal / fees_2026_27",
-    "needles": ["82,000", "92,000", "hostel"]
+    "needles": [
+      "82,000",
+      "92,000",
+      "hostel"
+    ]
   },
   {
     "question": "PIET me transport ya bus facility aur fees kya hai?",
     "expected_answer": "PIET Delhi NCR aur Haryana routes (Panipat, Karnal, Sonipat, Delhi) ke liye AC aur deluxe bus service provide karta hai.",
     "expected_source": "domain_qa / transport_2026_27",
-    "needles": ["bus", "transport", "delhi"]
+    "needles": [
+      "bus",
+      "transport",
+      "delhi"
+    ]
   },
   {
     "question": "Which programs at PIET are NBA accredited?",
     "expected_answer": "PIET's B.Tech CSE, B.Tech ECE, and MBA programs hold NBA accreditation.",
     "expected_source": "external_portal / accreditation",
-    "needles": ["nba", "cse", "ece", "mba"]
+    "needles": [
+      "nba",
+      "cse",
+      "ece",
+      "mba"
+    ]
   },
   {
     "question": "What scholarships does PIET offer based on JEE Main ranks?",
     "expected_answer": "PIET offers merit scholarships based on JEE Main ranks, including up to 100% tuition fee waiver for top ranks and Rs. 50,000+ slabs.",
     "expected_source": "external_portal / scholarships",
-    "needles": ["50,000", "100%", "jee"]
+    "needles": [
+      "50,000",
+      "100%",
+      "jee"
+    ]
   },
   {
     "question": "What is the highest placement package and top recruiters at PIET?",
     "expected_answer": "Top recruiters at PIET include Amazon, Microsoft, TCS, Infosys, and Wipro, with highest packages reported up to 38-54 LPA.",
     "expected_source": "external_portal / placements",
-    "needles": ["lpa", "amazon", "microsoft"]
+    "needles": [
+      "lpa",
+      "amazon",
+      "microsoft"
+    ]
   },
   {
     "question": "PIET me placement ke liye consent rules kya hain?",
     "expected_answer": "Placement drive ke liye consent dene ke baad student ko selection process me appear hona mandatory hota hai; bina valid reason ke absent hone par placement policy penalties lagti hain.",
     "expected_source": "webpage / placement",
-    "needles": ["consent", "placement"]
+    "needles": [
+      "consent",
+      "placement"
+    ]
   },
   {
     "question": "What is AICTE IDEA Lab at PIET?",
     "expected_answer": "PIET is one of the select institutions awarded the AICTE IDEA Lab for prototyping, 3D printing, IoT, and interdisciplinary innovation.",
     "expected_source": "external_portal / idea_lab",
-    "needles": ["idea lab", "aicte"]
+    "needles": [
+      "idea lab",
+      "aicte"
+    ]
   },
   {
     "question": "Where is PIET located and when was it established?",
     "expected_answer": "PIET was established in 2006 and is located at 70th Milestone, G.T. Road (NH-44), Samalkha, Panipat, Haryana 132102.",
     "expected_source": "domain_qa / overview",
-    "needles": ["2006", "samalkha", "132102"]
+    "needles": [
+      "2006",
+      "samalkha",
+      "132102"
+    ]
   },
   {
     "question": "Who is the head of institution or director of PIET?",
     "expected_answer": "Prof. (Dr.) Shakti Kumar serves as the Director / Head of Institution at PIET.",
     "expected_source": "domain_qa / leadership",
-    "needles": ["shakti", "director"]
+    "needles": [
+      "shakti",
+      "director"
+    ]
+  },
+  {
+    "question": "What is the 2026-27 annual total fee and tuition fee for B.Tech CSE Core, IT, and ECE at PIET?",
+    "expected_answer": "Total annual fee is Rs. 1,80,000 (Tuition Rs. 1,36,000 + Other Institutional Charges Rs. 44,000; Rs. 90,000 per semester).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,80,000",
+      "1,36,000"
+    ]
+  },
+  {
+    "question": "B.Tech CSE AI-ML, AI-DS aur Cyber Security ki 2026-27 annual fees kitni hai PIET me?",
+    "expected_answer": "B.Tech CSE Specializations (AI & DS, Cyber Security, AI & ML) ki 2026-27 total annual fee Rs. 2,00,000 hai (Tuition Rs. 1,48,000, Other Charges Rs. 52,000; Rs. 1,00,000 per semester).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "2,00,000",
+      "1,48,000"
+    ]
+  },
+  {
+    "question": "What is the 2026-27 fee structure for B.Tech Honors at PIET?",
+    "expected_answer": "B.Tech (Honors) total annual fee for 2026-27 is Rs. 2,10,000 (Tuition Rs. 1,55,000, Other Charges Rs. 55,000; Rs. 1,05,000 per semester).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "2,10,000",
+      "1,55,000"
+    ]
+  },
+  {
+    "question": "What is the MBA 2026-27 annual fee and semester installment at PIET?",
+    "expected_answer": "MBA 2026-27 total annual fee is Rs. 1,60,000 (Tuition Rs. 1,20,000 + Other Institutional Charges Rs. 40,000; Rs. 80,000 in 1st semester and Rs. 80,000 in Nov/Dec).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,60,000",
+      "1,20,000"
+    ]
+  },
+  {
+    "question": "PIET me MCA ki 2026-27 annual aur semester fees kya hai?",
+    "expected_answer": "MCA 2026-27 total annual fee Rs. 1,30,000 hai (Tuition Rs. 1,00,000 + Other Charges Rs. 30,000; Rs. 65,000 per semester).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,30,000",
+      "1,00,000"
+    ]
+  },
+  {
+    "question": "What is the 2026-27 annual fee for M.Tech CSE at PIET?",
+    "expected_answer": "M.Tech (CSE) total annual fee for 2026-27 is Rs. 1,20,000 (Tuition Rs. 96,000, Other Institutional Charges Rs. 24,000; Rs. 60,000 per installment).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,20,000",
+      "96,000"
+    ]
+  },
+  {
+    "question": "What are the 2026-27 annual fees for BBA General vs BBA Digital Marketing / Business Analytics at PIET?",
+    "expected_answer": "BBA (General) is Rs. 1,20,000/year (Tuition Rs. 90,000) and BBA (Digital Marketing / Business Analytics) is Rs. 1,40,000/year (Tuition Rs. 1,06,000).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,40,000",
+      "1,06,000"
+    ]
+  },
+  {
+    "question": "BCA General, BCA CTIS aur BCA Data Science / AI-ML ki 2026-27 fees kitni hai?",
+    "expected_answer": "2026-27 me BCA General Rs. 95,000/yr, BCA CTIS Rs. 1,10,000/yr, aur BCA Data Science / AI & ML Rs. 1,20,000/yr hai.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "95,000",
+      "1,10,000"
+    ]
+  },
+  {
+    "question": "What is the 2026-27 fee for B.Pharm and D.Pharm at PIET?",
+    "expected_answer": "B.Pharm total annual fee is Rs. 1,50,000 (Tuition Rs. 1,17,000) and D.Pharm total annual fee is Rs. 85,000 (Tuition Rs. 64,000).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,50,000",
+      "85,000"
+    ]
+  },
+  {
+    "question": "PIET Diploma in Mechanical Engineering 2026-27 annual fee kitni hai?",
+    "expected_answer": "Diploma in Mechanical Engineering (and LEET) ki 2026-27 total annual fee Rs. 70,000 hai (Tuition Rs. 55,000, Other Charges Rs. 15,000; Rs. 35,000 per installment).",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "70,000",
+      "55,000"
+    ]
+  },
+  {
+    "question": "What is the 2026-27 Ph.D. fee structure at PIET including thesis evaluation charges?",
+    "expected_answer": "Ph.D. annual fee is Rs. 90,000/year (Tuition Rs. 70,000, Development Rs. 12,000, Library & Internet Rs. 8,000; Rs. 45,000/sem), plus Rs. 1,500 application, Rs. 5,000 registration, and Rs. 25,000 thesis evaluation fee.",
+    "expected_source": "Ph.D._Fee_Structure_2026-26_Odd_Sem..pdf",
+    "needles": [
+      "90,000",
+      "25,000"
+    ]
+  },
+  {
+    "question": "Panipat, Karnal aur Delhi se PIET bus transport fees 2026-27 me kitni hai?",
+    "expected_answer": "2026-27 bus charges: Panipat Rs. 28,000, Karnal Rs. 31,000, Samalkha Rs. 12,000, Delhi (AC Bus) Rs. 48,000, Kurukshetra Rs. 35,000.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "28,000",
+      "48,000"
+    ]
+  },
+  {
+    "question": "What are the 2026-27 New Girls Hostel AC room charges and attached bathroom fee at PIET?",
+    "expected_answer": "New Girls Hostel AC rooms cost Rs. 1,00,000/year (4-sharing) and Rs. 1,16,000/year (3-sharing); attached bathroom costs an extra Rs. 8,000/year.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,00,000",
+      "1,16,000"
+    ]
+  },
+  {
+    "question": "PIET hostel me Standard Non-AC aur AC two-sharing room ki 2026-27 fees kitni hai?",
+    "expected_answer": "2026-27 me Standard Non-AC 2-sharing Rs. 1,15,000/year (4-sharing Rs. 82,000, 3-sharing Rs. 92,000) aur AC 2-sharing Rs. 1,45,000/year (4-sharing Rs. 92,000, 3-sharing Rs. 1,08,000) hai.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "1,15,000",
+      "1,45,000"
+    ]
+  },
+  {
+    "question": "How many boys and girls can PIET campus hostels accommodate and what facilities are provided?",
+    "expected_answer": "Two Boys Hostels (OBH & NBH) accommodate up to 250 students and the Girls Hostel accommodates up to 100 students, with mess, RO water, geysers, AC/coolers, 24x7 Wi-Fi, CCTV, power backup, and a midnight food stall.",
+    "expected_source": "hostel page",
+    "needles": [
+      "250",
+      "100"
+    ]
+  },
+  {
+    "question": "Who is the Chief Warden of PIET hostel and who is the Mess Committee in-charge?",
+    "expected_answer": "Dr. Ankur Sabharwal (9728584002) is Chief Warden and Mr. Mandeep (8708822122) is Mess Committee in-charge.",
+    "expected_source": "Hostel_Roles_Responsibilities.pdf",
+    "needles": [
+      "ankur sabharwal",
+      "9728584002"
+    ]
+  },
+  {
+    "question": "PIET hostel room allotment aur fee payment kaise hoti hai?",
+    "expected_answer": "Hostel rooms are allotted on a first-come, first-served basis and full annual charges must be paid in one lump sum at admission.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "first-come",
+      "lump sum"
+    ]
+  },
+  {
+    "question": "What tuition waiver is given for JEE Main rank between 50,001 and 1,00,000 at PIET in 2026-27?",
+    "expected_answer": "Rank below 50,000 gets 100% tuition waiver, 50,001–70,000 gets 50%, 70,001–90,000 gets 25%, and 90,001–1,00,000 gets 10%.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "50,001",
+      "70,000"
+    ]
+  },
+  {
+    "question": "10+2 PCM percentage ke basis par B.Tech CSE, BBA aur BCA me 2026-27 scholarship kitni milti hai?",
+    "expected_answer": "Above 95% gets 100% tuition fee waiver, >90-95% gets 50%, >85-90% gets 25%, and >80-85% gets 10% tuition fee waiver.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "95%",
+      "85%"
+    ]
+  },
+  {
+    "question": "What 2026-27 merit scholarship slabs apply to B.Tech Mechanical, Civil, Textile, and LEET?",
+    "expected_answer": "Above 85% gets 50% tuition waiver, >80-85% gets 40%, >75-80% gets 30%, >70-75% gets 20%, and >65-70% gets 10%.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "40%",
+      "65%"
+    ]
+  },
+  {
+    "question": "MBA, MCA, M.Tech aur D.Pharm ke liye 2026-27 merit scholarship kya hai?",
+    "expected_answer": "For MBA/MCA/M.Tech graduation: >80% gets 30%, >75-80% gets 20%, >70-75% gets 10%. For D.Pharm 10+2: >90% gets 20%, 85-90% gets 10%.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "30%",
+      "d.pharm"
+    ]
+  },
+  {
+    "question": "What scholarships does PIET offer in 2026-27 for Sports winners, Only Girl Child, Single Parent, and Defence wards?",
+    "expected_answer": "Sports: International 100%, National 50%, State 25%, District 10%. Only Girl Child 20%, Single Parent/Fatherless 20%, Defence Martyrs 100%, War Injured 50%, Serving/Retired 10%.",
+    "expected_source": "Fee_Structure_26-27_Final.pdf",
+    "needles": [
+      "international",
+      "martyrs"
+    ]
+  },
+  {
+    "question": "PIET Quest, P-KAT aur Super-30 batch scholarships kya hain?",
+    "expected_answer": "PIET Quest awards 100%/50%/25%/10% waivers; P-KAT gives up to 50% tuition exemption; Super-30 gives 35% exemption of tuition & development charges.",
+    "expected_source": "scholarships page",
+    "needles": [
+      "super-30",
+      "p-kat"
+    ]
+  },
+  {
+    "question": "Does PIET provide a monthly stipend for Ph.D. scholars in 2026-27 and cash awards for attendance/toppers?",
+    "expected_answer": "Full-time Ph.D. scholars with UGC-NET/CSIR-NET/GATE receive Rs. 30,000/month for 3 years. In-course >=90% attendance awards Rs. 5,000-7,500 and university toppers get Rs. 21,000/15,000/10,000.",
+    "expected_source": "Fellowship_and_Financial_Assistance.pdf",
+    "needles": [
+      "30,000/month",
+      "30,000 per month"
+    ]
+  },
+  {
+    "question": "CSE syllabus sem 3 me kaun-kaun se subjects hain PIET me?",
+    "expected_answer": "B.Tech CSE 3rd Sem includes Data Structures & Algorithms (PC-CS-201A), Object Oriented Programming (PC-CS-203A), Digital Electronics (ES-207A), PPL (ES-205A), Mathematics-III (BS-205A), BIE (HM-902A).",
+    "expected_source": "syllabus_2026_27.jsonl",
+    "needles": [
+      "pc-cs-201a",
+      "data structures"
+    ]
+  },
+  {
+    "question": "What subjects and units are covered in B.Tech CSE (AI & ML) Data Structures (BT-AIML-201 A) and 3rd/5th sem?",
+    "expected_answer": "BT-AIML-201 A covers Introduction to Algorithms, Arrays, Linked Lists, Stacks, Queues, Trees, and Graphs. Sem 3 also includes ASAI, OOPS, Introduction to AI, PL, BIE; Sem 5 covers DAA, AIML, CN, ANN, CA, Automata.",
+    "expected_source": "Scheme_&_Syllabi_of_Autonomous_2.pdf",
+    "needles": [
+      "bt-aiml-201",
+      "applied statistical analysis"
+    ]
+  },
+  {
+    "question": "B.Tech CSE (AI & DS) 3rd semester autonomous syllabus me kaunse subjects hain?",
+    "expected_answer": "CSE (AI & DS) includes ASH-MAT-205A Probability & Statistical Methods for Data Science, BT-ECE-223A Digital System Design, BT-AIDS-203A DBMS, BT-AIDS-205A Foundations of Data Science.",
+    "expected_source": "FROM-3rd-sem.-Scheme-And-Syllabus-2024-28-Cse-AiDS.pdf",
+    "needles": [
+      "ash-mat-205a",
+      "bt-aids-203a"
+    ]
+  },
+  {
+    "question": "What subjects are in B.Tech CSE Cyber Security syllabus such as BT-CYS-275?",
+    "expected_answer": "B.Tech CSE (Cyber Security) includes BT-CYS-275 Introduction to Linux with Bash Scripting Lab and core cyber security subjects.",
+    "expected_source": "Cyber-Security-2nd-Year-Syllabus-2025-26.pdf",
+    "needles": [
+      "bt-cys-275",
+      "bash scripting"
+    ]
+  },
+  {
+    "question": "What is taught in B.Tech ECE EC-201A Electronic Devices syllabus at PIET?",
+    "expected_answer": "EC-201A Electronic Devices in B.Tech ECE covers semiconductor physics, PN junction diodes, BJTs, MOSFETs, and optoelectronics.",
+    "expected_source": "ECE_Scheme_Syllabus.pdf",
+    "needles": [
+      "ec-201a",
+      "electronic devices"
+    ]
+  },
+  {
+    "question": "BCA General, BCA CTIS aur BCA AI-ML 2026 autonomous syllabus me BCA-103A Digital Logic Design ke units kya hain?",
+    "expected_answer": "BCA-103A Digital Logic Design (3 credits, approved 25.07.2026) covers Number System and Codes, Boolean Algebra, K-map, Combinational & Sequential circuits.",
+    "expected_source": "Combined BCA Autonomous Syllabus 2026",
+    "needles": [
+      "bca-103a",
+      "digital logic design"
+    ]
+  },
+  {
+    "question": "What are the subjects in PIET Autonomous MBA 1st semester syllabus?",
+    "expected_answer": "MBA 1st Sem includes MBA-101A Management Process & OB, MBA-103A Managerial Economics, MBA-105A Business Communication, MBA-107A Business Environment, MBA-109A Accounting, MBA-111A Quantitative Techniques.",
+    "expected_source": "Syllabus_Autonomous_MBA_PIET.pdf",
+    "needles": [
+      "mba-101a",
+      "mba-103a"
+    ]
+  },
+  {
+    "question": "What is in PIET Autonomous MCA 1st semester syllabus such as MCA-101A?",
+    "expected_answer": "MCA (Autonomous) Semester I includes MCA-101A Introduction to Web Technology along with core computer applications subjects.",
+    "expected_source": "MCA-autonomus-1st-Semester-Syllabus.pdf",
+    "needles": [
+      "mca-101a",
+      "web technology"
+    ]
+  },
+  {
+    "question": "BBA Digital Marketing aur BBA Business Analytics NEP 2020 syllabus me kaunse course codes hain?",
+    "expected_answer": "BBA Digital Marketing uses B23-UDM codes (e.g., B23-UDM-101 Financial Accounting, Google Ads B23-UDM-301) and BBA Business Analytics uses B23-UBA codes (B23-UBA-101).",
+    "expected_source": "BBA-DIGITAL-MARKETING.pdf",
+    "needles": [
+      "b23-udm-101",
+      "b23-uba-101"
+    ]
+  },
+  {
+    "question": "What is the 2026 revised Ph.D. Computer Applications coursework syllabus and is M.Tech CSE detailed syllabus available online?",
+    "expected_answer": "Ph.D. CA coursework (13.07.2026) includes PC-CA-101A Research Methodology (4 credits) and RPE-102A Research & Publication Ethics (2 credits). Detailed syllabus PDFs for M.Tech CSE and B.Tech ME (3rd-8th Sem) are not published on piet.co.in.",
+    "expected_source": "DCA-PG Dept PhD Course work 2026",
+    "needles": [
+      "pc-ca-101a",
+      "research methodology"
+    ]
+  },
+  {
+    "question": "When did B.Tech CSE 2026-27 Odd Semester timetable take effect and what are the class timings?",
+    "expected_answer": "B.Tech CSE 2026-27 Odd Semester Timetable is effective w.e.f. Aug 10, 2026, running 9:05 AM to 4:25 PM.",
+    "expected_source": "Time-Table-10-08-26.pdf",
+    "needles": [
+      "10 aug 2026",
+      "aug 10, 2026"
+    ]
+  },
+  {
+    "question": "B.Tech CSE AI-ML ke 2026-27 Odd Sem Sessional exams kab schedule hain?",
+    "expected_answer": "CSE (AI & ML) Aug-Dec 2026 Academic Calendar: Sessional-I 06-09 Oct 2026, Sessional-II 02-05 Nov 2026, Sessional-III 23-25 Nov (7th sem) / 07-10 Dec 2026 (3rd/5th sem).",
+    "expected_source": "Academic_Calendar_Aug_Dec_2026.pdf",
+    "needles": [
+      "06–09 oct 2026",
+      "06-09 oct 2026"
+    ]
+  },
+  {
+    "question": "Is the 2026-27 class timetable published for B.Tech CSE Cyber Security and ECE?",
+    "expected_answer": "Yes, 2026-27 Odd Semester class timetables are published for B.Tech CSE Cyber Security (2nd/3rd/4th year) and B.Tech ECE (3rd/5th/7th sem).",
+    "expected_source": "timetables_2026_27.jsonl",
+    "needles": [
+      "cyber security",
+      "classwise"
+    ]
+  },
+  {
+    "question": "Where can MBA 1st and 3rd semester students find their July-Dec 2026 class timetable?",
+    "expected_answer": "PIET published the updated MBA July-Dec 2026 Odd Semester Timetable covering 1st Semester Section A & B and 3rd Semester.",
+    "expected_source": "Time_Table_July-Dec_2026_Updated.pdf",
+    "needles": [
+      "july-dec 2026",
+      "section a"
+    ]
+  },
+  {
+    "question": "Kya BCA, MCA, BBA, Civil ya 1st-year B.Tech ka 2026-27 class timetable public website par hai?",
+    "expected_answer": "Nahi, 2026-27 public website par sirf CSE, AI-ML, Cyber Security, ECE aur MBA timetables hain; baaki branches ke active timetables PIET Student ERP portal par milte hain.",
+    "expected_source": "timetables_2026_27.jsonl",
+    "needles": [
+      "student erp",
+      "not published"
+    ]
+  },
+  {
+    "question": "PIET me AI-ML, AI-DS, Cyber Security aur MCA departments ke HODs kaun hain?",
+    "expected_answer": "HODs: CSE AI-ML -> Dr. Devendra Prasad; CSE AI-DS -> Dr. Basant Kumar Verma; CSE Cyber Security -> Dr. Shakti Arora; MCA -> Dr. Dinesh Verma.",
+    "expected_source": "faculty_2026_27.jsonl",
+    "needles": [
+      "basant kumar verma",
+      "shakti arora"
+    ]
+  },
+  {
+    "question": "Who is the HOD of Management Studies (MBA) at PIET?",
+    "expected_answer": "Dr. Himanshu Jain is Professor and Head of the Department of Management Studies (MBA) at PIET.",
+    "expected_source": "faculty_2026_27.jsonl",
+    "needles": [
+      "himanshu jain"
+    ]
+  },
+  {
+    "question": "Who are the HODs of ECE, Mechanical Engineering, and Textile Engineering at PIET?",
+    "expected_answer": "ECE HOD is Dr. Manoj Arora, Mechanical Engineering HOD is Dr. Sunil Dhull, and Textile Engineering HOD is Dr. Sudershan Dhamija.",
+    "expected_source": "faculty_2026_27.jsonl",
+    "needles": [
+      "manoj arora",
+      "sunil dhull"
+    ]
+  },
+  {
+    "question": "PIET me Applied Sciences (1st year B.Tech) aur BCA ke Head of Department kaun hain?",
+    "expected_answer": "Applied Sciences & Humanities HOD is Dr. Vinay Khatri and BCA HOD is Dr. Manju Sardana.",
+    "expected_source": "faculty_2026_27.jsonl",
+    "needles": [
+      "vinay khatri",
+      "manju sardana"
+    ]
+  },
+  {
+    "question": "Who is the COE (Controller of Examinations) and Dean Engineering at PIET?",
+    "expected_answer": "Dr. Dhirendra Singhal (Civil Engineering) is Professor & COE and Dr. Jasbir Singh Saini (ECE) is Dean Engineering.",
+    "expected_source": "faculty_2026_27.jsonl",
+    "needles": [
+      "dhirendra singhal",
+      "jasbir singh saini"
+    ]
+  },
+  {
+    "question": "What is the 2026-27 B.Tech eligibility and official sanctioned intake per branch at PIET?",
+    "expected_answer": "B.Tech eligibility is 10+2 with Physics & Maths (45%, 40% SC/ST). Sanctioned intake: CSE 300, CSE AI&DS 180, CSE AI&ML 120, CSE Cyber Security 120, ECE 60, IT 60, ME 30, CE 30, Textile 30 (+10% LEET).",
+    "expected_source": "programmes-offered",
+    "needles": [
+      "300",
+      "180"
+    ]
+  },
+  {
+    "question": "PIET me HSTES counselling aur management quota ke tahat kitni seats fill hoti hain?",
+    "expected_answer": "For B.Tech, Diploma, MBA, MCA, and M.Tech, 75% of sanctioned seats are filled via HSTES online counselling and 25% via Institute Management Quota.",
+    "expected_source": "Admission_Procedure.pdf",
+    "needles": [
+      "75%",
+      "hstes"
+    ]
+  },
+  {
+    "question": "What documents are required for PIET 2026-27 admission?",
+    "expected_answer": "Originals + 3 attested sets: JEE Rank Card, 10th & 12th DMC/Certificate, Graduation DMC (PG), Character & Migration Certificates, Parivar Pehchan Patra (PPP), Aadhaar, Anti-Ragging affidavits, Medical Fitness, 6 photos.",
+    "expected_source": "how-to-apply / admissions",
+    "needles": [
+      "parivar pehchan patra",
+      "character"
+    ]
+  },
+  {
+    "question": "What is PIET's fee refund policy if a student withdraws admission before classes start?",
+    "expected_answer": "Per AICTE Approval Process Handbook & BOG policy, if a student withdraws before the start of the course, the full fee is refunded after deducting at most Rs. 1,000 processing fee.",
+    "expected_source": "fee-refund-policy",
+    "needles": [
+      "1,000",
+      "aicte"
+    ]
+  },
+  {
+    "question": "PIET admission helpline toll-free number aur Ph.D. 2026-27 admission dates kya hain?",
+    "expected_answer": "PIET Admission Toll-Free: 1800-120-6884, Campus phones 0180-2569799 / +91 9069547000. Ph.D. 2026-27 portal opened 21-09-2026, regular last date 12-10-2026.",
+    "expected_source": "contact / Ph.D. admissions",
+    "needles": [
+      "1800-120-6884",
+      "9069547000"
+    ]
+  },
+  {
+    "question": "btech cse core syllabus",
+    "expected_answer": "B.Tech CSE Core covers Sem 1-2 Engineering Math/Physics/Python, Sem 3-4 DSA (PC-CS-201A), OOPS, Discrete Math, OS, DAA, Sem 5-6 DBMS, Automata, Compiler Design, Computer Networks, and Sem 7-8 Data Mining, Software Testing, NLP, Soft Computing.",
+    "expected_source": "syllabus_2026_27.jsonl",
+    "needles": [
+      "data structures",
+      "dbms"
+    ]
+  },
+  {
+    "question": "Who made you and built PIET AI?",
+    "expected_answer": "PIET AI was made by Dev Kansakar, a Nepali student studying B.Tech CSE Core (2024-2028) at PIET.",
+    "expected_source": "assistant_meta.jsonl",
+    "needles": [
+      "dev kansakar",
+      "2024-2028"
+    ]
   }
 ]

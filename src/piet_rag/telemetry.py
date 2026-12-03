@@ -63,6 +63,11 @@ CACHE_EVENTS = Counter(
     "Response cache hits and misses",
     labelnames=("result",),
 )
+LEADS_CAPTURED = Counter(
+    "piet_rag_leads_captured_total",
+    "Total student inquiry leads captured to Excel sheet",
+    labelnames=("source",),
+)
 
 _IDK_PATTERNS = (
     "does not contain",

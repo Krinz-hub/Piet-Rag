@@ -91,6 +91,20 @@ def switch_live_symlink(live_link: Path, target_dir: Path, project_root: Path) -
 
     tmp_link.symlink_to(rel_target)
     tmp_link.replace(live_link)
+
+    # Mirror symlink inside `data/live` so Docker bind-mounting `./data:/app/data:ro`
+    # sees the live relative symlink (`versions/data_vN`) and supports `/admin/reload`.
+    data_dir = project_root / "data"
+    if live_link.name == "data_live" and target_dir.resolve().is_relative_to(data_dir.resolve()):
+        docker_live = data_dir / "live"
+        docker_tmp = data_dir / ".live.tmp"
+        if docker_tmp.is_symlink() or docker_tmp.exists():
+            docker_tmp.unlink()
+        if not docker_live.exists() or docker_live.is_symlink():
+            docker_rel = os.path.relpath(target_dir.resolve(), data_dir.resolve())
+            docker_tmp.symlink_to(docker_rel)
+            docker_tmp.replace(docker_live)
+
     return target_dir.name
 
 

@@ -213,3 +213,22 @@ def test_golden_eval_judge_report_and_eval_add(
     assert len(added) == 1
     assert added[0]["question"] == "What is PIET bus timing?"
     assert cand_path.exists()
+
+
+def test_switch_live_symlink_mirrors_docker_data_live(tmp_path):
+    from piet_rag.versioning import switch_live_symlink
+
+    v1 = tmp_path / "data" / "versions" / "data_v1"
+    v2 = tmp_path / "data" / "versions" / "data_v2"
+    v1.mkdir(parents=True)
+    v2.mkdir(parents=True)
+    live = tmp_path / "data_live"
+
+    switch_live_symlink(live, v1, tmp_path)
+    docker_live = tmp_path / "data" / "live"
+    assert live.is_symlink() and live.resolve() == v1.resolve()
+    assert docker_live.is_symlink() and docker_live.resolve() == v1.resolve()
+
+    switch_live_symlink(live, v2, tmp_path)
+    assert live.resolve() == v2.resolve()
+    assert docker_live.resolve() == v2.resolve()

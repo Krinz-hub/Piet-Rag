@@ -15,6 +15,15 @@ sources:
   domain_qa_jsonl: "dataset/piet_domain.jsonl"
   enriched_qa_jsonl: "piet_data/cleaned/enriched_qa_cache.jsonl"
   synthesized_qa_jsonl: "dataset/piet_synthesized_sft.jsonl"
+  curated_2026_27_jsonl:
+    - "curated_2026_27/fees_2026_27.jsonl"
+    - "curated_2026_27/hostel_2026_27.jsonl"
+    - "curated_2026_27/scholarships_2026_27.jsonl"
+    - "curated_2026_27/admissions_2026_27.jsonl"
+    - "curated_2026_27/faculty_2026_27.jsonl"
+    - "curated_2026_27/timetables_2026_27.jsonl"
+    - "curated_2026_27/syllabus_2026_27.jsonl"
+    - "curated_2026_27/assistant_meta.jsonl"
 
 filtering:
   excluded_categories:

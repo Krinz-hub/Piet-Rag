@@ -29,6 +29,7 @@ class SourcesConfig:
     domain_qa_jsonl: str
     enriched_qa_jsonl: str
     synthesized_qa_jsonl: str
+    curated_2026_27_jsonl: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -180,6 +181,7 @@ def load_config(config_path: str | Path | None = None) -> RagConfig:
         domain_qa_jsonl=src_raw.get("domain_qa_jsonl", "dataset/piet_domain.jsonl"),
         enriched_qa_jsonl=src_raw.get("enriched_qa_jsonl", "piet_data/cleaned/enriched_qa_cache.jsonl"),
         synthesized_qa_jsonl=src_raw.get("synthesized_qa_jsonl", "dataset/piet_synthesized_sft.jsonl"),
+        curated_2026_27_jsonl=list(src_raw.get("curated_2026_27_jsonl", [])),
     )
 
     flt_raw = raw.get("filtering", {})

@@ -1,0 +1,604 @@
+{
+  "timestamp": "2026-12-03T06:07:09.342340+00:00",
+  "git_commit": "c4acdba",
+  "ollama_model": "qwen3.6:35b-a3b",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_settings": {
+    "chunk_size_chars": 1100,
+    "chunk_overlap_chars": 180,
+    "min_chunk_chars": 60
+  },
+  "index_version": "data_v3",
+  "eval_scores": {
+    "top_k": 5,
+    "hits": 64,
+    "total_probes": 64,
+    "hit_at_k": 1.0,
+    "avg_faithfulness": null,
+    "avg_relevance": null,
+    "passed": true,
+    "thresholds": {
+      "min_hit_at_5": 0.9,
+      "min_faithfulness": 3.5,
+      "min_relevance": 3.5
+    }
+  },
+  "probes": [
+    {
+      "question": "What is the 2026-27 annual B.Tech fee at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 648.82,
+      "top_source": "What is the 2026-27 annual total and tuition fee for B.Tech / B.Tech (LEET) at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is DP Sir at PIET and what is his email?",
+      "hit_at_k": true,
+      "retrieval_ms": 56.22,
+      "top_source": "Who is DP Sir at PIET and what is his email and department?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the HOD of CSE at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 26.74,
+      "top_source": "Dr. Suresh Chand Gupta (Professor & Head)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What are the hostel fees at PIET Panipat?",
+      "hit_at_k": true,
+      "retrieval_ms": 7.9,
+      "top_source": "collegedunia.com: What are the hostel fees at PIET Panipat according to Collegedunia?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me hostel ka kya kharcha hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 9.9,
+      "top_source": "collegedunia.com: PIET me hostel ka kya kharcha hai standard aur AC room ka?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me transport ya bus facility aur fees kya hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 16.1,
+      "top_source": "What are the 2026-27 bus transport fees from Delhi, Panipat, Karnal, and Sonepat to PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Which programs at PIET are NBA accredited?",
+      "hit_at_k": true,
+      "retrieval_ms": 29.05,
+      "top_source": "careers360.com: What accreditations and affiliations does PIET have on Careers360?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What scholarships does PIET offer based on JEE Main ranks?",
+      "hit_at_k": true,
+      "retrieval_ms": 35.29,
+      "top_source": "collegedunia.com: What scholarships are offered at PIET based on JEE Main ranks according to Colle",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the highest placement package and top recruiters at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 16.9,
+      "top_source": "shiksha.com: What are the placement highlights of PIET according to Shiksha.com?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me placement ke liye consent rules kya hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 18.36,
+      "top_source": "PIET me placement highlights, highest package aur average package kitna hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is AICTE IDEA Lab at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 30.08,
+      "top_source": "external_portals: What is the AICTE Idea Lab at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Where is PIET located and when was it established?",
+      "hit_at_k": true,
+      "retrieval_ms": 8.12,
+      "top_source": "What is the full form and location of PIET College?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the head of institution or director of PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 11.33,
+      "top_source": "Who are the Director, Dean, and Governing Body members of PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026-27 annual total fee and tuition fee for B.Tech CSE Core, IT, and ECE at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 55.71,
+      "top_source": "What is the 2026-27 annual total and tuition fee for B.Tech / B.Tech (LEET) at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "B.Tech CSE AI-ML, AI-DS aur Cyber Security ki 2026-27 annual fees kitni hai PIET me?",
+      "hit_at_k": true,
+      "retrieval_ms": 41.14,
+      "top_source": "PIET me B.Tech CSE Specializations / LEET ki 2026-27 annual aur semester fees kitni hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026-27 fee structure for B.Tech Honors at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 41.39,
+      "top_source": "What is the 2026-27 annual total and tuition fee for B.Tech (Honors) / B.Tech (Honors) LEE",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the MBA 2026-27 annual fee and semester installment at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 41.64,
+      "top_source": "PIET MBA (Master of Business Administration) Fee Structure 2026-27",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me MCA ki 2026-27 annual aur semester fees kya hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 22.54,
+      "top_source": "PIET me MCA (Master of Computer Applications) ki 2026-27 annual aur semester fees kitni ha",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026-27 annual fee for M.Tech CSE at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 41.8,
+      "top_source": "What is the 2026-27 annual total and tuition fee for M.Tech (CSE) at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What are the 2026-27 annual fees for BBA General vs BBA Digital Marketing / Business Analytics at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 60.91,
+      "top_source": "What is the 2026-27 annual total and tuition fee for BBA (Digital Marketing / Business Ana",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "BCA General, BCA CTIS aur BCA Data Science / AI-ML ki 2026-27 fees kitni hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 55.47,
+      "top_source": "BCA General, BCA CTIS aur BCA Data Science / AI-ML ki 2026-27 fees kitni hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026-27 fee for B.Pharm and D.Pharm at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 40.57,
+      "top_source": "What is the 2026-27 annual total and tuition fee for D.Pharm (Diploma in Pharmacy) at PIET",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET Diploma in Mechanical Engineering 2026-27 annual fee kitni hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 23.0,
+      "top_source": "PIET me Diploma in Mechanical Engineering / Diploma Mech LEET ki 2026-27 annual aur semest",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026-27 Ph.D. fee structure at PIET including thesis evaluation charges?",
+      "hit_at_k": true,
+      "retrieval_ms": 49.93,
+      "top_source": "PIET Ph.D. Fee Structure 2026-27 (Odd Sem)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Panipat, Karnal aur Delhi se PIET bus transport fees 2026-27 me kitni hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 24.78,
+      "top_source": "What are the 2026-27 bus transport fees from Delhi, Panipat, Karnal, and Sonepat to PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What are the 2026-27 New Girls Hostel AC room charges and attached bathroom fee at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 32.73,
+      "top_source": "What are the 2026-27 girls hostel fees and attached bathroom charges at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET hostel me Standard Non-AC aur AC two-sharing room ki 2026-27 fees kitni hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 34.79,
+      "top_source": "PIET me 2026-27 ki hostel fees kitni hai Standard aur AC rooms ki?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "How many boys and girls can PIET campus hostels accommodate and what facilities are provided?",
+      "hit_at_k": true,
+      "retrieval_ms": 30.3,
+      "top_source": "PIET Hostel Capacity, Mess & Campus Facilities (2026-27)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the Chief Warden of PIET hostel and who is the Mess Committee in-charge?",
+      "hit_at_k": true,
+      "retrieval_ms": 19.34,
+      "top_source": "PIET Hostel Wardens, Chief Warden & Mess Committee Contacts",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET hostel room allotment aur fee payment kaise hoti hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 19.33,
+      "top_source": "collegedunia.com: PIET me hostel ka kya kharcha hai standard aur AC room ka?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What tuition waiver is given for JEE Main rank between 50,001 and 1,00,000 at PIET in 2026-27?",
+      "hit_at_k": true,
+      "retrieval_ms": 37.91,
+      "top_source": "JEE Main Rank Scholarship (2026-27)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "10+2 PCM percentage ke basis par B.Tech CSE, BBA aur BCA me 2026-27 scholarship kitni milti hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 69.93,
+      "top_source": "PIET me 2026-27 me JEE Main rank aur 10+2 marks par kitni scholarship milti hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What 2026-27 merit scholarship slabs apply to B.Tech Mechanical, Civil, Textile, and LEET?",
+      "hit_at_k": true,
+      "retrieval_ms": 58.42,
+      "top_source": "B.Tech (ME / CE / Textile / LEET) Merit Scholarship (2026-27)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "MBA, MCA, M.Tech aur D.Pharm ke liye 2026-27 merit scholarship kya hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 49.91,
+      "top_source": "What graduation percentage scholarship is available for MBA, MCA, and M.Tech at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What scholarships does PIET offer in 2026-27 for Sports winners, Only Girl Child, Single Parent, and Defence wards?",
+      "hit_at_k": true,
+      "retrieval_ms": 37.76,
+      "top_source": "Defence Wards, Only Girl Child, Single Parent & Leadership Scholarships (2026-27)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET Quest, P-KAT aur Super-30 batch scholarships kya hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 24.76,
+      "top_source": "PIET Quest & P-KAT (Super-30) Scholarship Tests",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Does PIET provide a monthly stipend for Ph.D. scholars in 2026-27 and cash awards for attendance/toppers?",
+      "hit_at_k": true,
+      "retrieval_ms": 57.46,
+      "top_source": "Does PIET provide a stipend or fellowship for Ph.D. scholars in 2026-27?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "CSE syllabus sem 3 me kaun-kaun se subjects hain PIET me?",
+      "hit_at_k": true,
+      "retrieval_ms": 22.13,
+      "top_source": "CSE syllabus sem 3 me kaun-kaun se subjects hain PIET me?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What subjects and units are covered in B.Tech CSE (AI & ML) Data Structures (BT-AIML-201 A) and 3rd/5th sem?",
+      "hit_at_k": true,
+      "retrieval_ms": 67.92,
+      "top_source": "B.Tech CSE (AI & ML) All Subject List",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "B.Tech CSE (AI & DS) 3rd semester autonomous syllabus me kaunse subjects hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 56.84,
+      "top_source": "B.Tech CSE (AI & DS) 2024-28 autonomous syllabus me 3rd semester subjects kya hain?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What subjects are in B.Tech CSE Cyber Security syllabus such as BT-CYS-275?",
+      "hit_at_k": true,
+      "retrieval_ms": 32.55,
+      "top_source": "B.Tech CSE (Cyber Security) Year 2 (Sem 3/4) Subject List",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is taught in B.Tech ECE EC-201A Electronic Devices syllabus at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 27.22,
+      "top_source": "B.Tech ECE (Electronics & Communication) Year 2 (Sem 3/4) Subject List",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "BCA General, BCA CTIS aur BCA AI-ML 2026 autonomous syllabus me BCA-103A Digital Logic Design ke units kya hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 72.01,
+      "top_source": "BCA, BCA CTIS aur BCA AI-ML ka 2026 autonomous syllabus kahan se aur kaise structured hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What are the subjects in PIET Autonomous MBA 1st semester syllabus?",
+      "hit_at_k": true,
+      "retrieval_ms": 39.74,
+      "top_source": "What is the MBA Autonomous syllabus at PIET for 1st semester?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is in PIET Autonomous MCA 1st semester syllabus such as MCA-101A?",
+      "hit_at_k": true,
+      "retrieval_ms": 24.28,
+      "top_source": "MCA Master of Computer Applications (Autonomous) Semester I: MCA-101A Introduction to Web Technology",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "BBA Digital Marketing aur BBA Business Analytics NEP 2020 syllabus me kaunse course codes hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 40.71,
+      "top_source": "BBA Digital Marketing aur BBA Business Analytics NEP 2020 syllabus me kaunse course codes ",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026 revised Ph.D. Computer Applications coursework syllabus and is M.Tech CSE detailed syllabus available online?",
+      "hit_at_k": true,
+      "retrieval_ms": 64.19,
+      "top_source": "Ph.D. Computer Applications (2026 Revised) Year 1 (Sem 1/2): PC-CA-121A Literature Survey and Seminar in Thrust area",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "When did B.Tech CSE 2026-27 Odd Semester timetable take effect and what are the class timings?",
+      "hit_at_k": true,
+      "retrieval_ms": 36.98,
+      "top_source": "Availability of 2026-27 Class Timetables at PIET",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "B.Tech CSE AI-ML ke 2026-27 Odd Sem Sessional exams kab schedule hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 36.66,
+      "top_source": "B.Tech CSE AI-ML ka 2026-27 Odd Sem Academic Calendar aur Sessional exam dates kya hain?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Is the 2026-27 class timetable published for B.Tech CSE Cyber Security and ECE?",
+      "hit_at_k": true,
+      "retrieval_ms": 33.27,
+      "top_source": "Where can I check the 2026-27 class timetable for B.Tech CSE, AI-ML, Cyber Security, ECE, ",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Where can MBA 1st and 3rd semester students find their July-Dec 2026 class timetable?",
+      "hit_at_k": true,
+      "retrieval_ms": 40.6,
+      "top_source": "MBA 1st (Sec A & B) and 3rd Sem Timetable 2026-27 (Part 7)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Kya BCA, MCA, BBA, Civil ya 1st-year B.Tech ka 2026-27 class timetable public website par hai?",
+      "hit_at_k": true,
+      "retrieval_ms": 42.42,
+      "top_source": "Kya MCA, BBA, BCA, Civil ya Mechanical ka 2026-27 class timetable website par available ha",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me AI-ML, AI-DS, Cyber Security aur MCA departments ke HODs kaun hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 29.86,
+      "top_source": "PIET me CSE, AI-ML, AI-DS, Cyber Security aur IT ke HOD kaun hain?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the HOD of Management Studies (MBA) at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 14.07,
+      "top_source": "Dr. Sandeep Kumar (Assistant Professor)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who are the HODs of ECE, Mechanical Engineering, and Textile Engineering at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 19.95,
+      "top_source": "Who are the HODs of ECE, Mechanical, Civil, Textile, and Applied Sciences (ASH) at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me Applied Sciences (1st year B.Tech) aur BCA ke Head of Department kaun hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 33.88,
+      "top_source": "Dr. Vinay Khatri (Head of Department) (Professor, Head of Department)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who is the COE (Controller of Examinations) and Dean Engineering at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 16.76,
+      "top_source": "Dr. Jasbir Singh Saini (Dean Engg.) (Professor Dean Engineering)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is the 2026-27 B.Tech eligibility and official sanctioned intake per branch at PIET?",
+      "hit_at_k": true,
+      "retrieval_ms": 30.28,
+      "top_source": "PIET B.Tech & B.Tech (LEET) Eligibility, Intake & Counselling (2026-27)",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET me HSTES counselling aur management quota ke tahat kitni seats fill hoti hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 24.24,
+      "top_source": "PIET me admission kaise hota hai aur management quota kitna hai?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What documents are required for PIET 2026-27 admission?",
+      "hit_at_k": true,
+      "retrieval_ms": 16.36,
+      "top_source": "What documents are required for admission at PIET in 2026-27?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "What is PIET's fee refund policy if a student withdraws admission before classes start?",
+      "hit_at_k": true,
+      "retrieval_ms": 52.46,
+      "top_source": "What is PIET's fee refund policy if a student withdraws admission?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "PIET admission helpline toll-free number aur Ph.D. 2026-27 admission dates kya hain?",
+      "hit_at_k": true,
+      "retrieval_ms": 34.44,
+      "top_source": "PIET ka helpline number, email aur admission offices kahan hain?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "btech cse core syllabus",
+      "hit_at_k": true,
+      "retrieval_ms": 33.56,
+      "top_source": "What is the BTech CSE Core syllabus and course list at PIET?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    },
+    {
+      "question": "Who made you and built PIET AI?",
+      "hit_at_k": true,
+      "retrieval_ms": 14.86,
+      "top_source": "Who made you? Who created or built PIET AI?",
+      "faithfulness": null,
+      "relevance": null,
+      "answer": ""
+    }
+  ]
+}

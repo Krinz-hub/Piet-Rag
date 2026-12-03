@@ -21,6 +21,18 @@
   const statusDot = document.getElementById("statusDot");
   const statusText = document.getElementById("statusText");
 
+  const leadToggleBtn = document.getElementById("leadToggleBtn");
+  const leadCard = document.getElementById("leadCard");
+  const leadCloseBtn = document.getElementById("leadCloseBtn");
+  const leadForm = document.getElementById("leadForm");
+  const leadName = document.getElementById("leadName");
+  const leadPhone = document.getElementById("leadPhone");
+  const leadEmail = document.getElementById("leadEmail");
+  const leadCourse = document.getElementById("leadCourse");
+  const leadCity = document.getElementById("leadCity");
+  const leadSaveBtn = document.getElementById("leadSaveBtn");
+  const leadStatus = document.getElementById("leadStatus");
+
   const THREADS_KEY = "piet_ai_threads_v1";
   const THEME_KEY = "piet_rag_theme";
   const API_BASE = (window.PIET_API_URL || "").replace(/\/+$/, "");
@@ -179,7 +191,7 @@
       const uiTurn = createAssistantTurn(turn.question);
       uiTurn.body.classList.remove("streaming-cursor");
       renderFormattedText(uiTurn.body, turn.answer);
-      attachTurnActions(uiTurn, turn.answer, turn.meta || {});
+      attachTurnActions(uiTurn, turn.answer, turn.meta || {}, turn.sources || [], turn.leadCaptured || null, turn.admissionPrompt || null);
     }
     renderThreadList();
     scrollToBottom();
@@ -226,8 +238,15 @@
       .replace(/[ \t]{2,}/g, " ");
   }
 
+  function resolveOpenUrl(rawUrl) {
+    if (!rawUrl) return "";
+    if (rawUrl.startsWith("/")) return `${API_BASE}${rawUrl}`;
+    if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) return rawUrl;
+    return "";
+  }
+
   function appendInlineRichText(parent, text) {
-    const pattern = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+    const pattern = /(\[[^\]]+\]\((?:https?:\/\/|\/pdfs\/)[^\s)]+\)|https?:\/\/[^\s<>()]+|\*\*[^*]+\*\*|`[^`]+`)/g;
     let lastIdx = 0;
     let match;
     while ((match = pattern.exec(text)) !== null) {
@@ -235,7 +254,38 @@
         parent.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
       }
       const token = match[0];
-      if (token.startsWith("**") && token.endsWith("**")) {
+      if (token.startsWith("[") && token.includes("](")) {
+        const md = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (md) {
+          const href = resolveOpenUrl(md[2]);
+          if (href) {
+            const a = document.createElement("a");
+            a.className = "inline-link";
+            a.href = href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = md[1];
+            parent.appendChild(a);
+          } else {
+            parent.appendChild(document.createTextNode(md[1]));
+          }
+        }
+      } else if (token.startsWith("http://") || token.startsWith("https://")) {
+        const clean = token.replace(/[.,;:!?)]+$/, "");
+        const trailing = token.slice(clean.length);
+        const a = document.createElement("a");
+        a.className = "inline-link";
+        a.href = clean;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = clean.toLowerCase().includes(".pdf")
+          ? decodeURIComponent(clean.split("/").pop().split("?")[0]).replace(/^\d+-/, "")
+          : clean;
+        parent.appendChild(a);
+        if (trailing) {
+          parent.appendChild(document.createTextNode(trailing));
+        }
+      } else if (token.startsWith("**") && token.endsWith("**")) {
         const strong = document.createElement("strong");
         strong.textContent = token.slice(2, -2);
         parent.appendChild(strong);
@@ -325,7 +375,108 @@
     return { row, bubble, queueNote, body, actions, questionText };
   }
 
-  function attachTurnActions(turn, answerText, metaDone) {
+  function collectOpenableLinks(sources) {
+    const pdfs = [];
+    const webs = [];
+    const seen = new Set();
+
+    for (const s of sources || []) {
+      const candidates = Array.isArray(s.links) && s.links.length
+        ? s.links
+        : [
+            ...(s.pdf_url ? [{ label: s.title || "Open PDF", url: s.pdf_url, is_pdf: true }] : []),
+            ...(s.url ? String(s.url).split(" | ").map((u) => ({
+              label: s.title || u.trim(),
+              url: u.trim(),
+              is_pdf: u.trim().toLowerCase().split("?")[0].endsWith(".pdf"),
+            })) : []),
+          ];
+
+      for (const item of candidates) {
+        const href = resolveOpenUrl(item.url);
+        if (!href) continue;
+        const normKey = href.toLowerCase();
+        if (seen.has(normKey)) continue;
+        seen.add(normKey);
+        const label = (item.label || href.split("/").pop() || "Document").slice(0, 60);
+        const entry = { href, label, isPdf: Boolean(item.is_pdf || normKey.includes(".pdf")) };
+        if (entry.isPdf) pdfs.push(entry);
+        else webs.push(entry);
+      }
+    }
+    return [...pdfs.slice(0, 5), ...webs.slice(0, Math.max(1, 5 - pdfs.length))].slice(0, 5);
+  }
+
+  function renderTurnSources(turn, sources) {
+    const prev = turn.row.querySelector(".turn-sources");
+    if (prev) prev.remove();
+
+    const links = collectOpenableLinks(sources);
+    if (!links.length) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "turn-sources";
+
+    for (const link of links) {
+      const a = document.createElement("a");
+      a.className = `source-pill ${link.isPdf ? "pdf" : "web"}`;
+      a.href = link.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = link.isPdf ? `Open PDF: ${link.label}` : `Open source: ${link.href}`;
+
+      const ico = document.createElement("span");
+      ico.className = "pill-ico";
+      ico.textContent = link.isPdf ? "📄" : "🔗";
+
+      const txt = document.createElement("span");
+      txt.className = "pill-text";
+      txt.textContent = link.isPdf ? link.label : link.label;
+
+      const ext = document.createElement("span");
+      ext.className = "pill-ext";
+      ext.textContent = "↗";
+
+      a.appendChild(ico);
+      a.appendChild(txt);
+      a.appendChild(ext);
+      wrap.appendChild(a);
+    }
+
+    turn.row.insertBefore(wrap, turn.actions);
+  }
+
+  function attachTurnActions(turn, answerText, metaDone, sources = [], leadCaptured = null, admissionPrompt = null) {
+    renderTurnSources(turn, sources);
+    const prevLead = turn.row.querySelector(".lead-saved-pill");
+    if (prevLead) prevLead.remove();
+    const prevAdm = turn.row.querySelector(".admission-cta-btn");
+    if (prevAdm) prevAdm.remove();
+
+    if (leadCaptured && leadCaptured.saved) {
+      const badge = document.createElement("div");
+      badge.className = "lead-saved-pill";
+      const fields = Array.isArray(leadCaptured.fields) && leadCaptured.fields.length
+        ? ` (${leadCaptured.fields.join(", ")})`
+        : "";
+      badge.textContent = `✓ Student details saved to admission Excel sheet${fields}`;
+      turn.row.insertBefore(badge, turn.actions);
+    } else if (admissionPrompt && leadCard) {
+      const cta = document.createElement("button");
+      cta.type = "button";
+      cta.className = "admission-cta-btn";
+      cta.textContent = admissionPrompt.course
+        ? `📋 Share Admission Details (${admissionPrompt.course})`
+        : "📋 Share Student Details for Admission Callback";
+      cta.addEventListener("click", () => {
+        leadCard.hidden = false;
+        if (admissionPrompt.course && leadCourse && !leadCourse.value) {
+          leadCourse.value = admissionPrompt.course;
+        }
+        if (leadName) leadName.focus();
+      });
+      turn.row.insertBefore(cta, turn.actions);
+    }
     const { actions } = turn;
     actions.innerHTML = "";
     actions.hidden = false;
@@ -445,6 +596,9 @@
 
     let answerSoFar = "";
     let donePayload = {};
+    let citationsPayload = [];
+    let leadCapturedPayload = null;
+    let admissionPromptPayload = null;
 
     try {
       const resp = await fetch(`${API_BASE}/chat`, {
@@ -490,6 +644,12 @@
             answerSoFar += payload.text || "";
             renderFormattedText(turn.body, answerSoFar);
             scrollToBottom();
+          } else if (evName === "citations") {
+            citationsPayload = Array.isArray(payload.sources) ? payload.sources : [];
+          } else if (evName === "lead_captured") {
+            leadCapturedPayload = payload;
+          } else if (evName === "admission_prompt") {
+            admissionPromptPayload = payload;
           } else if (evName === "done") {
             donePayload = payload;
             if (payload.answer) {
@@ -509,9 +669,12 @@
         question: query,
         answer: answerSoFar,
         meta: donePayload,
+        sources: citationsPayload,
+        leadCaptured: leadCapturedPayload,
+        admissionPrompt: admissionPromptPayload,
       });
       saveThreads();
-      attachTurnActions(turn, answerSoFar, donePayload);
+      attachTurnActions(turn, answerSoFar, donePayload, citationsPayload, leadCapturedPayload, admissionPromptPayload);
     } catch (err) {
       turn.body.classList.remove("streaming-cursor");
       if (err.name === "AbortError") {
@@ -555,6 +718,70 @@
       sendQuery(q);
     });
   });
+
+  if (leadToggleBtn && leadCard) {
+    leadToggleBtn.addEventListener("click", () => {
+      leadCard.hidden = !leadCard.hidden;
+      if (!leadCard.hidden && leadName) leadName.focus();
+    });
+  }
+  if (leadCloseBtn && leadCard) {
+    leadCloseBtn.addEventListener("click", () => {
+      leadCard.hidden = true;
+    });
+  }
+  if (leadForm) {
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phoneVal = (leadPhone?.value || "").trim();
+      const emailVal = (leadEmail?.value || "").trim();
+      if (!phoneVal && !emailVal) {
+        leadStatus.textContent = "Please provide at least a phone number or email address.";
+        leadStatus.className = "lead-status err";
+        leadStatus.hidden = false;
+        return;
+      }
+      leadSaveBtn.disabled = true;
+      leadStatus.hidden = true;
+      try {
+        const activeThread = getActiveThread();
+        const lastQ = activeThread && activeThread.turns.length
+          ? activeThread.turns[activeThread.turns.length - 1].question
+          : "";
+        const resp = await fetch(`${API_BASE}/leads`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: (leadName?.value || "").trim(),
+            phone: phoneVal,
+            email: emailVal,
+            course: (leadCourse?.value || "").trim(),
+            city: (leadCity?.value || "").trim(),
+            query: lastQ,
+            source: "chat_form",
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data.detail || `HTTP ${resp.status}`);
+        }
+        leadStatus.textContent = `✓ ${data.message || "Saved to Excel sheet."}`;
+        leadStatus.className = "lead-status ok";
+        leadStatus.hidden = false;
+        leadForm.reset();
+        setTimeout(() => {
+          if (leadCard) leadCard.hidden = true;
+          if (leadStatus) leadStatus.hidden = true;
+        }, 2200);
+      } catch (err) {
+        leadStatus.textContent = `Error: ${err.message}`;
+        leadStatus.className = "lead-status err";
+        leadStatus.hidden = false;
+      } finally {
+        leadSaveBtn.disabled = false;
+      }
+    });
+  }
 
   loadThreads();
   renderThreadList();

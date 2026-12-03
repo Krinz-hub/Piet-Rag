@@ -370,3 +370,180 @@ def test_cors_origin_regex_for_vercel_deployments(
         },
     )
     assert "access-control-allow-origin" not in blocked.headers
+
+
+def test_pdf_serving_inline_and_source_link_resolution(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("piet_rag.pipeline.Embedder", _DummyEmbedder)
+    cfg = _build_test_config(tmp_path)
+    pdfs_dir = tmp_path / "raw_2026_27" / "pdfs"
+    pdfs_dir.mkdir(parents=True)
+    (pdfs_dir / "1776748101885-Fee_Structure_26-27_Final.pdf").write_bytes(b"%PDF-1.4\n%test\n")
+    (pdfs_dir / "1750312312946-List-of-Students-Admitted-in-B.-Pharmacy-2020-21.pdf").write_bytes(b"%PDF-1.4\n")
+    (pdfs_dir / "secret.txt").write_text("not a pdf", encoding="utf-8")
+
+    # Add a chunk with multi-source pipe URL containing an official PDF
+    live_dir = cfg.paths.index_dir.resolve()
+    RagStore(live_dir).save(
+        [
+            ChunkRecord(
+                chunk_id="c1",
+                doc_id="d1",
+                source_type="domain_qa",
+                title="Fee PDF",
+                category="fees_2026_27",
+                url="https://api.piet.co.in/uploads/media/1776748101885-Fee%20Structure%2026-27%20Final.pdf | https://www.piet.co.in/fees",
+                text="B.Tech 2026-27 total fee is Rs. 1,80,000.",
+                is_curated=True,
+            )
+        ],
+        np.array([[0.0, 0.0, 1.0]], dtype=np.float32),
+        "fake-embed",
+        IngestStats(raw_docs=1, kept_docs=1, total_chunks=1),
+    )
+
+    client = TestClient(server_mod.create_app(cfg))
+    res_q = client.post("/query", json={"query": "B.Tech 2026-27 fee"})
+    assert res_q.status_code == 200
+    src = res_q.json()["sources"][0]
+    assert src["pdf_url"] == "/pdfs/1776748101885-Fee_Structure_26-27_Final.pdf"
+    assert src["url"] == "https://api.piet.co.in/uploads/media/1776748101885-Fee%20Structure%2026-27%20Final.pdf"
+    assert len(src["links"]) == 2
+    assert src["links"][0]["is_pdf"] is True
+    assert src["links"][1]["url"] == "https://www.piet.co.in/fees"
+
+    r_pdf = client.get("/pdfs/1776748101885-Fee_Structure_26-27_Final.pdf")
+    assert r_pdf.status_code == 200
+    assert r_pdf.headers["content-type"].startswith("application/pdf")
+    assert "inline" in r_pdf.headers.get("content-disposition", "")
+
+    assert client.get("/pdfs/1750312312946-List-of-Students-Admitted-in-B.-Pharmacy-2020-21.pdf").status_code == 404
+    assert client.get("/pdfs/secret.txt").status_code == 404
+    assert client.get("/pdfs/../secret.txt").status_code == 404
+
+    primary, pdf_u, links = server_mod._resolve_source_links("doc.pdf", "", {"docpdf": "doc.pdf"})
+    assert primary == "/pdfs/doc.pdf" and pdf_u == "/pdfs/doc.pdf" and len(links) == 1
+
+
+def test_student_leads_auto_capture_form_and_excel_export(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import io
+    from openpyxl import load_workbook
+    from piet_rag.leads import extract_student_details
+
+    # Must ignore PIET official helpline & @piet.co.in emails
+    assert extract_student_details("Call 9069547000 or email prasad.cse@piet.co.in") is None
+
+    monkeypatch.setattr("piet_rag.pipeline.Embedder", _DummyEmbedder)
+    monkeypatch.setenv("ADMIN_PASSWORD", "test-secret")
+    cfg = _build_test_config(tmp_path)
+    client = TestClient(server_mod.create_app(cfg))
+
+    # 1. Explicit form validation + save
+    bad = client.post("/leads", json={"name": "Riya"})
+    assert bad.status_code == 422
+
+    ok = client.post(
+        "/leads",
+        json={
+            "name": "Riya Verma",
+            "phone": "+91 9876543210",
+            "email": "riya@example.com",
+            "course": "B.Tech CSE",
+            "city": "Karnal",
+            "query": "Fee structure 2026-27",
+            "source": "chat_form",
+        },
+    )
+    assert ok.status_code == 200
+    assert ok.json()["status"] == "ok"
+
+    # 2. Chat auto-extraction + SSE lead_captured event
+    sse = client.post(
+        "/chat",
+        json={
+            "query": "My name is Aarav Sharma, phone 9812345678, aarav@example.com from Panipat for B.Tech CSE AI&ML",
+            "history": [],
+        },
+    )
+    assert sse.status_code == 200
+    events = _parse_sse(sse.text)
+    lead_ev = next((d for n, d in events if n == "lead_captured"), None)
+    assert lead_ev is not None and lead_ev["saved"] is True
+
+    # 3. Admin auth + Excel workbook verification
+    assert client.get("/admin/leads").status_code == 401
+    assert client.get("/admin/leads/export").status_code == 401
+
+    adm = client.get("/admin/leads", headers={"X-Admin-Password": "test-secret"})
+    assert adm.status_code == 200
+    assert adm.json()["count"] == 2
+
+    exp = client.get("/admin/leads/export", headers={"X-Admin-Password": "test-secret"})
+    assert exp.status_code == 200
+    assert "spreadsheetml" in exp.headers["content-type"]
+
+    wb = load_workbook(io.BytesIO(exp.content))
+    ws = wb["Student Leads"]
+    rows = list(ws.iter_rows(values_only=True))
+    assert len(rows) == 3  # header + 2 student leads
+    assert rows[0][2:6] == ("Name", "Phone", "Email", "Course / Branch")
+    assert rows[1][2] == "Riya Verma" and rows[1][3] == "9876543210"
+    assert rows[2][2] == "Aarav Sharma" and rows[2][3] == "9812345678"
+
+
+def test_chat_intent_routing_casual_admission_and_multiturn_lead(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import io
+    from openpyxl import load_workbook
+
+    monkeypatch.setattr("piet_rag.pipeline.Embedder", _DummyEmbedder)
+    monkeypatch.setenv("ADMIN_PASSWORD", "test-secret")
+    cfg = _build_test_config(tmp_path)
+    client = TestClient(server_mod.create_app(cfg))
+
+    # 1. Casual greeting bypasses RAG/LLM cleanly without triggering admission_prompt
+    hi = client.post("/chat", json={"query": "hello", "history": []})
+    assert hi.status_code == 200
+    hi_ev = _parse_sse(hi.text)
+    assert any(n == "done" and d.get("intent") == "greeting_casual" for n, d in hi_ev)
+    assert not any(n == "admission_prompt" for n, _ in hi_ev)
+
+    # 2. Normal college info query does NOT prompt for personal details
+    info = client.post("/chat", json={"query": "What are the hostel fees?", "history": []})
+    assert info.status_code == 200
+    info_ev = _parse_sse(info.text)
+    assert not any(n == "admission_prompt" for n, _ in info_ev)
+
+    # 3. Admission intent triggers RAG assist + admission_prompt SSE with detected course
+    adm = client.post("/chat", json={"query": "I want to take admission in B.Tech CSE", "history": []})
+    assert adm.status_code == 200
+    adm_ev = _parse_sse(adm.text)
+    prompt_ev = next((d for n, d in adm_ev if n == "admission_prompt"), None)
+    assert prompt_ev is not None and prompt_ev["course"] == "B.Tech CSE"
+
+    # 4. Turn 2: Student replies with comma-separated contact details (inheriting course from Turn 1)
+    reply = client.post(
+        "/chat",
+        json={
+            "query": "Priya Nair, 9876543210, priya@example.com, Panipat",
+            "history": [
+                {"role": "user", "content": "I want to take admission in B.Tech CSE"},
+                {"role": "assistant", "content": "Please share your Name, Phone, Email, and City."},
+            ],
+        },
+    )
+    assert reply.status_code == 200
+    rep_ev = _parse_sse(reply.text)
+    assert any(n == "lead_captured" and d.get("saved") is True for n, d in rep_ev)
+    assert any(n == "done" and d.get("intent") == "lead_submission" for n, d in rep_ev)
+
+    # Verify Excel row inherited "B.Tech CSE" from Turn 1
+    exp = client.get("/admin/leads/export", headers={"X-Admin-Password": "test-secret"})
+    assert exp.status_code == 200
+    ws = load_workbook(io.BytesIO(exp.content))["Student Leads"]
+    rows = list(ws.iter_rows(values_only=True))
+    assert rows[-1][2:7] == ("Priya Nair", "9876543210", "priya@example.com", "B.Tech CSE", "Panipat")

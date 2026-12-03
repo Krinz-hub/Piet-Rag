@@ -1,41 +1,83 @@
-# PIET AI — Production Campus RAG
+# PIET AI — Production Campus Hybrid RAG
 
-Hybrid Dense (`BAAI/bge-small-en-v1.5`) + BM25 (`rank-bm25`) Retrieval-Augmented Generation assistant for **Panipat Institute of Engineering & Technology (PIET)**, with SSE streaming chat UI, versioned indices, Prometheus/Grafana observability, Cloudflare Tunnel hosting on DGX, and automated CI/CD.
+**PIET AI** is a zero-API-cost, bilingual (**English & Hinglish**) Retrieval-Augmented Generation (RAG) assistant for **Panipat Institute of Engineering & Technology (PIET)**, Samalkha, Panipat (Haryana).
+
+Built to solve scattered campus circulars, slow admission-desk responses, and syllabus/fee confusion, PIET AI runs **100% locally on an NVIDIA DGX GPU** (no paid external LLM API dependency) and answers student, parent, and faculty queries with verified citations, clickable official PDFs, conversational intent routing, and automated admission lead capture to Excel.
+
+- **Creator:** Dev Kansakar (B.Tech CSE Core, 2024–2028, PIET)
+- **Live Knowledge Base (`data_v3`):** `21,003` chunks covering **2026–27** official fees & bus transport, hostels & wardens, scholarships & Ph.D. stipend, branch-wise syllabi (B.Tech Core/AI-ML/AI-DS/Cyber/ECE/IT/Civil/Textile, BCA, BBA, MBA, MCA, B.Pharm, D.Pharm, Diploma ME, Ph.D.), 2026–27 timetables & academic calendars, 276 live faculty profiles, and admissions desk policies.
+- **Retrieval Accuracy:** `64/64 (100.0%)` Hit@5 on `eval/golden.json` (gate threshold `>= 0.90`).
 
 ---
 
-## Architecture
+## System Architecture
 
 ```mermaid
-flowchart LR
-    U["Students & Visitors (HTTPS)"] --> CF["Cloudflare Edge + Zero Trust Tunnel"]
-    subgraph DGX["NVIDIA DGX Host (No Open Public Inbound Ports)"]
+flowchart TB
+    U["Students & Visitors (Browser / Mobile)"] -->|"HTTPS (Vercel Static UI or Cloudflare Tunnel)"| CF["Cloudflare Zero Trust Edge"]
+    CF -->|"Outbound-only tunnel (no open public ports)"| CFD["cloudflared container"]
+    CFD -->|"piet_net HTTP"| API
+
+    subgraph DGX["NVIDIA DGX Host (127.0.0.1 bound)"]
         subgraph NET["Docker Network (piet_net)"]
-            CFD["cloudflared (container)"] --> API["piet-rag FastAPI + UI (127.0.0.1:8010)"]
-            PROM["Prometheus (127.0.0.1:9090)"] -->|scrapes /metrics| API
-            GRAF["Grafana (127.0.0.1:3000)"] --> PROM
+            API["piet-rag FastAPI + Static UI (:8010)"]
+            PROM["Prometheus (:9090)"] -->|scrapes /metrics| API
+            GRAF["Grafana (:3000)"] --> PROM
         end
-        OLL["Host Ollama GPU (11434, qwen3.6:35b-a3b)"]
-        API -->|"host.docker.internal:11434"| OLL
-        API -->|mounts ro| LIVE["data_live -> data/versions/data_vN"]
-        API -->|reads/writes| FB["feedback_data/feedback.db + logs/ + reports/"]
+
+        OLL["Host Ollama GPU Service (:11434) — qwen3.6:35b-a3b"]
+        API -->|"host.docker.internal:11434 (SSE stream)"| OLL
+
+        DATA["./data/live -> versions/data_v3 (read-only mount)"] --> API
+        PDFS["./piet_dataset/raw_2026_27/pdfs (read-only inline /pdfs/)"] --> API
+        FB["./feedback_data/ (feedback.db + student_leads.db + student_leads.xlsx)"] <--> API
     end
-    CF -->|"Outbound-only tunnel"| CFD
 ```
 
-- **Hybrid Retrieval (`src/piet_rag/retriever.py`)**: BGE-small dense embeddings (CUDA ONNX Runtime) + English/Hinglish stopword-filtered `BM25Okapi` fused via RRF with curated-source boost.
-- **API & Streaming (`src/piet_rag/server.py`, `chat.py`)**: `POST /chat` (SSE streaming, last-4-turn follow-up rewriting, clickable citations, queue backpressure), `POST /query`, `POST /feedback`, `GET /health`, `GET /metrics`, and `ADMIN_PASSWORD`-protected `/admin/*` routes.
-- **Frontend (`static/`)**: Responsive mobile/desktop chat UI at `GET /` with streaming tokens, clickable `[n]` citation drawer, English/Hinglish chips, feedback buttons, Copy/Clear, and dark/light mode.
+### 1. Client-Side (`static/`)
+- **ChatGPT-style Responsive UI (`static/index.html`, `app.js`, `styles.css`):**
+  - Thread sidebar persisted in `localStorage`, light/dark theme toggle, English & Hinglish quick chips, live online/offline status dot, and `Copy` / `👍` / `👎` feedback actions.
+- **SSE Real-Time Streaming & Rich Rendering:**
+  - `POST /chat` streams `meta`, `citations`, `lead_captured`, `admission_prompt`, `queue`, `token`, and `done` events.
+  - Parses markdown links `[Title](url)` and bare `https://...` URLs inline, and renders deduplicated **📄 PDF** and **🔗 Source** pills directly beneath each answer.
+- **Admission Callback Block (`📋 Student Details`):**
+  - Collapsible form (`Name`, `Phone`, `Email`, `Course / Branch` autocomplete, `City`) in the top bar, plus a one-click CTA pill automatically shown when admission intent is detected.
+- **Vercel Split-Deployment Support (`static/config.js`, `static/vercel.json`):**
+  - Can be deployed statically on Vercel (Root Directory = `static`, `PIET_API_URL` pointing to the DGX Cloudflare Tunnel URL) while GPU inference and data stay on the DGX.
+
+### 2. Server-Side & RAG Pipeline (`src/piet_rag/`)
+- **Hybrid Retrieval (`retriever.py`, `embeddings.py`):**
+  - **Dense:** `BAAI/bge-small-en-v1.5` (`384`-dim, L2-normalized, CUDA ONNX Runtime `CUDAExecutionProvider`).
+  - **Sparse:** `BM25Okapi` with custom English + Hinglish stopword filtering (`ka`, `ki`, `hai`, `kitni`, etc.) so names, aliases (`"DP Sir"`), and course codes (`BT-AIML-201A`, `PC-CS-201A`) match cleanly.
+  - **Fusion:** Reciprocal Rank Fusion (`rrf_k=60`, `dense_weight=1.0`, `bm25_weight=0.85`) + `1.20x` boost for `is_curated=True` official records.
+- **Conversational Intent Router (`intent.py`):**
+  - `greeting_casual`: Fast warm response in English/Hinglish without wasting RAG/GPU slots.
+  - `admission_intent`: Runs RAG for eligibility/fees/intake/quota, prompts for contact details, and emits `admission_prompt` for the 1-click UI form.
+  - `lead_submission`: Extracts Name, Phone, Email, Course (including multi-turn inheritance from prior turns), and City into Excel + confirms immediately instead of sending personal names to RAG search.
+  - `college_info`: Standard hybrid RAG with citations and openable PDFs.
+- **Inline PDF Serving (`server.py`):**
+  - `GET /pdfs/{filename}` serves cached official PDFs with `Content-Type: application/pdf` and `Content-Disposition: inline` (with strict path-traversal and student-PII exclusion guards), falling back to official `https://api.piet.co.in/...` links cleanly.
+- **Student Lead Excel Automation (`leads.py`):**
+  - Thread-safe SQLite (`feedback_data/student_leads.db`) atomically synced to styled Excel (`feedback_data/student_leads.xlsx`) via `openpyxl` (`tmp` + `os.replace`), deduplicating by phone/email and escaping Excel formula triggers. Exportable via `GET /admin/leads/export`.
+
+### 3. Multi-Request Concurrency & Stability (`server.py`, `cache.py`, `telemetry.py`)
+1. **Per-IP Rate Limiting (`429`):** `SlidingWindowRateLimiter` (`30` req/min per client IP from `CF-Connecting-IP` / `X-Forwarded-For`).
+2. **Input Bounds (`422`):** `max_query_chars: 1000`, `max_history_turns: 4`, `max_history_turn_chars: 1500`.
+3. **LRU + TTL Response Cache (`cache.py`):** `512` entries, `900s` TTL, auto-invalidated when `index_version` changes.
+4. **Non-Blocking Retrieval + Bounded Queue (`503`):** Retrieval runs via `asyncio.to_thread`; `/chat` enforces `max_queue_size: 20` (`503` when full) and caps GPU generation with `asyncio.Semaphore(max_concurrent_generations=4)` while streaming live `#N in line...` queue updates and cleaning counters in `finally` blocks on disconnects.
+5. **Timeouts & Zero-Crash Fallback (`chat.py`, `llm.py`):** `httpx.Timeout(60.0, connect=5.0)` with optional `fallback_ollama_model` queue shedding, optional OpenAI fallback, and deterministic `extractive` fallback if Ollama is unreachable.
 
 ---
 
-## Setup from Scratch (Under 10 Steps)
+## Startup Instructions (First Time Setup)
 
-1. **Clone & enter repo**:
+1. **Clone & enter the repository:**
    ```bash
-   git clone https://github.com/Krinz-hub/Piet-Rag.git && cd Piet-Rag
+   git clone https://github.com/Krinz-hub/Piet-Rag.git
+   cd Piet-Rag
    ```
-2. **Create Python 3.12 venv & install GPU dependencies**:
+
+2. **Create Python 3.12 virtual environment & install GPU dependencies:**
    ```bash
    python3 -m venv .venv
    .venv/bin/pip install --upgrade pip
@@ -43,160 +85,99 @@ flowchart LR
    .venv/bin/pip uninstall -y onnxruntime || true
    .venv/bin/pip install --force-reinstall --no-deps onnxruntime-gpu
    ```
-3. **Run unit tests**:
+
+3. **Run unit tests:**
    ```bash
    .venv/bin/pytest -v
    ```
-4. **Build versioned index & set `data_live` symlink**:
+
+4. **Build versioned vector index (`data_v3`) & run eval gate:**
    ```bash
-   .venv/bin/piet-rag index ingest --version data_v1 --switch
+   .venv/bin/piet-rag index ingest --version data_v3 --switch
+   .venv/bin/piet-rag eval --index-dir data/versions/data_v3 --top-k 5 --report
    ```
-5. **Run eval gate**:
-   ```bash
-   .venv/bin/piet-rag eval --top-k 5 --judge --report
-   ```
-6. **Configure environment secrets**:
+
+5. **Configure environment secrets:**
    ```bash
    cp .env.example .env
-   # Set ADMIN_PASSWORD, CORS_ALLOWED_ORIGINS, and (when ready) CLOUDFLARE_TUNNEL_TOKEN
+   # Edit .env and set a strong ADMIN_PASSWORD, CORS_ALLOWED_ORIGINS,
+   # OLLAMA_MODEL=qwen3.6:35b-a3b, and (optional) CLOUDFLARE_TUNNEL_TOKEN
    ```
-7. **Prepare DGX host permissions & Ollama tuning** (see [deploy/ollama-tuning.md](deploy/ollama-tuning.md)):
+
+6. **Configure DGX host Docker permissions & Ollama (see [deploy/ollama-tuning.md](deploy/ollama-tuning.md)):**
    ```bash
-   sudo usermod -aG docker piet && newgrp docker
+   sudo usermod -aG docker $USER && newgrp docker
    ```
-   Configure `OLLAMA_HOST=0.0.0.0:11434`, `OLLAMA_KEEP_ALIVE=-1`, and `OLLAMA_NUM_PARALLEL=4` in `/etc/systemd/system/ollama.service.d/override.conf`, then `sudo systemctl daemon-reload && sudo systemctl restart ollama`.
-8. **Start local stack (without tunnel first)** & verify:
+   Configure `OLLAMA_HOST=0.0.0.0:11434`, `OLLAMA_KEEP_ALIVE=-1`, and `OLLAMA_NUM_PARALLEL=4` in `/etc/systemd/system/ollama.service.d/override.conf`, then:
    ```bash
-   docker compose up -d --build
+   sudo systemctl daemon-reload && sudo systemctl restart ollama
+   ```
+
+7. **Build & start the full Docker stack:**
+   - **Local + Prometheus + Grafana:**
+     ```bash
+     sudo docker compose up -d --build
+     ```
+   - **With Cloudflare Zero Trust Tunnel (public / Vercel access):**
+     ```bash
+     sudo docker compose --profile tunnel up -d --build
+     ```
+
+8. **Verify health & endpoints:**
+   ```bash
    curl -fsS http://127.0.0.1:8010/health
    ```
-9. **Enable systemd auto-start on boot & nightly re-ingest cron**:
+   Expected: `"status":"ok"`, `"index_version":"data_v3"`, `"ollama_reachable":true`.
+   - Web UI & API: `http://127.0.0.1:8010`
+   - Prometheus: `http://127.0.0.1:9090`
+   - Grafana: `http://127.0.0.1:3000` (`admin` / `${ADMIN_PASSWORD}`)
+
+---
+
+## Resuming After Turning Off / Restarting the PC
+
+Both `docker` and `ollama` systemd services are enabled on boot, and every container in `docker-compose.yml` uses `restart: unless-stopped`. After powering the PC back on (~30 seconds for startup healthchecks):
+
+1. **Check status:**
    ```bash
-   sudo cp deploy/piet-rag.service /etc/systemd/system/piet-rag.service
-   sudo systemctl daemon-reload && sudo systemctl enable --now piet-rag
-   crontab deploy/crontab.example   # or append via `crontab -e`
+   cd /home/piet/Documents/dev/pietrag/Piet-Rag
+   curl -fsS http://127.0.0.1:8010/health
    ```
-
----
-
-## Connecting the Domain & Cloudflare Tunnel
-
-1. In Cloudflare Zero Trust Dashboard -> **Networks -> Tunnels -> Create a tunnel** (`Cloudflared`), name it `piet-rag-dgx`, and copy the tunnel token.
-2. Add the **Public Hostname** route in Cloudflare:
-   - Subdomain/Domain: e.g. `ask.piet.co.in`
-   - Service Type: `HTTP`
-   - URL: `piet-rag:8010` (Docker internal DNS name on `piet_net`).
-3. Update `.env`:
-   ```env
-   CLOUDFLARE_TUNNEL_TOKEN=<paste-token>
-   CORS_ALLOWED_ORIGINS=https://ask.piet.co.in,http://127.0.0.1:8010
-   ```
-4. Start the tunnel profile and update `deploy/piet-rag.service` `ExecStart` to include `--profile tunnel`:
+2. **If any service didn't start automatically:**
    ```bash
-   docker compose --profile tunnel up -d
+   sudo systemctl start ollama
+   sudo docker compose up -d                    # local + monitoring
+   # or, if exposing publicly via Cloudflare Tunnel:
+   sudo docker compose --profile tunnel up -d
    ```
 
 ---
 
-## Vercel Frontend + DGX Backend (Free Split Hosting)
+## MLOps, Admin & Excel Lead Operations
 
-To host the static UI (`static/`) for free on **Vercel** while keeping the GPU RAG backend + Ollama on your **DGX**:
-
-1. **Expose the DGX backend via Cloudflare Tunnel** (`https://api.piet.co.in` or a `https://*.trycloudflare.com` quick tunnel) and allow Vercel origins in DGX `.env`:
-   ```env
-   CORS_ALLOWED_ORIGINS=https://your-project.vercel.app
-   # Or allow preview + prod Vercel deployments:
-   CORS_ORIGIN_REGEX=^https://.*\.vercel\.app$
-   ```
-2. **Import the GitHub repo into Vercel** (Free Hobby plan):
-   - Set **Root Directory** to **`static`** (this prevents Vercel from auto-detecting `pyproject.toml` as a Python FastAPI deployment).
-   - Vercel automatically picks up [static/vercel.json](static/vercel.json).
-   - Add one Environment Variable in Vercel Project Settings:
-     - `PIET_API_URL` = `https://your-dgx-tunnel-url` (no trailing slash)
-   - Deploy. Vercel's build command writes `config.js` with `window.PIET_API_URL` so the chat UI streams SSE directly from your DGX backend.
-
----
-
-## Rollback Runbook
-
-### A. Roll back only the vector index (`data_live`)
-```bash
-.venv/bin/piet-rag index list
-.venv/bin/piet-rag index rollback            # switches data_live to previous data_vN
-# Or target a specific version:
-.venv/bin/piet-rag index rollback --to data_v1
-
-# Hot-reload the running container without restart:
-curl -fsS -X POST http://127.0.0.1:8010/admin/reload-index \
-  -H "X-Admin-Password: $ADMIN_PASSWORD"
-```
-
-### B. Roll back container image + index
-```bash
-docker images piet-rag --format "table {{.Tag}}\t{{.CreatedAt}}"
-PIET_RAG_IMAGE=piet-rag:<previous-commit-sha> docker compose up -d --no-build piet-rag
-curl -fsS http://127.0.0.1:8010/health
-```
+- **Build new candidate index & hot-reload without container downtime:**
+  ```bash
+  .venv/bin/piet-rag index ingest --version data_v4 --keep 5
+  .venv/bin/piet-rag eval --index-dir data/versions/data_v4 --top-k 5 --report
+  .venv/bin/piet-rag index switch data_v4
+  curl -fsS -X POST http://127.0.0.1:8010/admin/reload-index -H "X-Admin-Password: $ADMIN_PASSWORD"
+  ```
+- **Rollback index:**
+  ```bash
+  .venv/bin/piet-rag index rollback --to data_v2
+  curl -fsS -X POST http://127.0.0.1:8010/admin/reload-index -H "X-Admin-Password: $ADMIN_PASSWORD"
+  ```
+- **View / download captured student admission leads (Excel `.xlsx`):**
+  ```bash
+  curl -fsS -H "X-Admin-Password: $ADMIN_PASSWORD" http://127.0.0.1:8010/admin/leads
+  curl -fsS -H "X-Admin-Password: $ADMIN_PASSWORD" http://127.0.0.1:8010/admin/leads/export -o student_leads.xlsx
+  ```
+  *(Saved continuously on host at `feedback_data/student_leads.xlsx`.)*
 
 ---
 
-## Backup & Restore
+## Security & Data Hygiene
 
-| Asset | Path | Frequency | Notes |
-| --- | --- | --- | --- |
-| User Feedback SQLite | `feedback_data/feedback.db` | Daily | Contains thumbs-up/down & comments |
-| Golden & Candidate Evals | `eval/golden.json`, `eval/candidates.json` | Git-tracked / Daily | Curated regression probes |
-| Active & Recent Indices | `data/versions/data_v*`, `data_live` | Weekly | Rebuildable from `piet_dataset/` |
-| Run Reports | `reports/run_report_*.json` | Per deploy/nightly | Eval history & commit metadata |
-| Environment Secrets | `.env` | Offline vault only | Never store in git |
-
-**Backup**:
-```bash
-tar -czf piet-rag-backup-$(date +%F).tar.gz feedback_data/ eval/ reports/ configs/ data_live data/versions/
-```
-**Restore**:
-```bash
-tar -xzf piet-rag-backup-YYYY-MM-DD.tar.gz -C /home/piet/Documents/dev/pietrag/Piet-Rag
-docker compose restart piet-rag
-```
-
----
-
-## Security Checklist
-
-- [ ] No private `student_records` or PII biodata indexed (`configs/rag.yaml` `filtering.excluded_categories: ["student_records"]`, `skip_pii_biodata: true`).
-- [ ] `.env` is gitignored and never logged; JSON access logs redact `Authorization`, `X-Admin-Password`, and bearer tokens.
-- [ ] `ADMIN_PASSWORD` is strong (non-default); `/admin/*` returns `503` if unset and `401` on mismatch.
-- [ ] Input length limits enforced (`max_query_chars: 1000`, `max_history_turns: 4`, `max_history_turn_chars: 1500`, `max_comment_chars: 1000`).
-- [ ] Per-IP sliding-window rate limiting enabled (`RATE_LIMIT_RPM=30`).
-- [ ] CORS restricted to `CORS_ALLOWED_ORIGINS` (no `*` wildcard).
-- [ ] Host ports bound strictly to `127.0.0.1` (`8010`, `9090`, `3000`); no public firewall ports opened; external traffic enters only via outbound Cloudflare Tunnel.
-
----
-
-## Launch Checklist
-
-- [ ] `.venv/bin/pytest -v` passes all tests.
-- [ ] `.venv/bin/piet-rag eval --top-k 5 --judge --report` passes thresholds (`Hit@5 >= 0.90`, `faithfulness >= 3.5`, `relevance >= 3.5`).
-- [ ] `ollama.service` configured with `OLLAMA_KEEP_ALIVE=-1`, `OLLAMA_NUM_PARALLEL=4`, `OLLAMA_HOST=0.0.0.0:11434`.
-- [ ] `docker compose --profile tunnel up -d` healthy (`piet-rag`, `cloudflared`, `prometheus`, `grafana`).
-- [ ] `GET /health` reports `"status": "ok"` and `"ollama_reachable": true`.
-- [ ] `POST /chat` SSE verified on desktop & mobile over the HTTPS tunnel domain.
-- [ ] Grafana dashboard (`http://127.0.0.1:3000`) receiving metrics (`p50`/`p95` latency, IDK rate, feedback counts).
-- [ ] Nightly cron (`deploy/crontab.example`) and self-hosted GitHub runner active.
-
----
-
-## Owner & Handover
-
-- **Repository**: `https://github.com/Krinz-hub/Piet-Rag.git`
-- **Service Ports (localhost only)**:
-  - PIET RAG UI & API: `http://127.0.0.1:8010` *(port `8000` is reserved by another host service)*
-  - Prometheus: `http://127.0.0.1:9090`
-  - Grafana: `http://127.0.0.1:3000` (user: `admin`, password: `${ADMIN_PASSWORD}`)
-- **Key MLOps Commands**:
-  - Build next incremental version: `.venv/bin/piet-rag index ingest`
-  - Evaluate & generate report: `.venv/bin/piet-rag eval --judge --report`
-  - Mine thumbs-down feedback into probes: `.venv/bin/piet-rag eval-add`
-  - Switch or roll back index: `.venv/bin/piet-rag index switch <data_vN>` / `.venv/bin/piet-rag index rollback`
-  - Load test: `.venv/bin/locust -f tests/load/locustfile.py --host http://127.0.0.1:8010`
+- **No student PII in RAG or Git:** `student_records` and `*biodata*` are filtered during ingestion; `.env`, `feedback_data/`, `*.xlsx`, and `piet_dataset/raw_2026_27/` are excluded via `.gitignore`.
+- **Admin protection:** `/admin/*` endpoints require `X-Admin-Password` (`503` if unset, `401` on mismatch), and JSON logs redact bearer/auth headers.
+- **Data audit reports:** See [reports/conflicts.md](reports/conflicts.md), [reports/missing_data.md](reports/missing_data.md), and [reports/ingest_summary.md](reports/ingest_summary.md).

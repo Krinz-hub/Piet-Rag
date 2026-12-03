@@ -93,15 +93,17 @@ def _build_chat_messages(
     query: str,
     context: str,
     history: Sequence[ChatTurn],
+    extra_instruction: str = "",
 ) -> list[dict[str, str]]:
     messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
     for turn in history[-4:]:
         role = "assistant" if turn.role == "assistant" else "user"
         messages.append({"role": role, "content": turn.content})
+    suffix = f"\n\nGuidance: {extra_instruction}" if extra_instruction else ""
     messages.append(
         {
             "role": "user",
-            "content": f"Context:\n{context}\n\nQuestion: {query}\n\nAnswer concisely with [n] citations:",
+            "content": f"Context:\n{context}\n\nQuestion: {query}{suffix}\n\nAnswer concisely with [n] citations:",
         }
     )
     return messages
@@ -113,6 +115,7 @@ async def stream_ollama_chat(
     history: Sequence[ChatTurn],
     cfg: LLMConfig,
     model_override: str | None = None,
+    extra_instruction: str = "",
 ) -> AsyncIterator[str]:
     """Stream tokens from Ollama /api/chat with think=False and HTTP 400 fallback."""
     context = build_context_block(results)
@@ -123,7 +126,7 @@ async def stream_ollama_chat(
         "stream": True,
         "think": False,
         "options": {"temperature": cfg.temperature, "num_predict": cfg.max_tokens},
-        "messages": _build_chat_messages(query, context, history),
+        "messages": _build_chat_messages(query, context, history, extra_instruction=extra_instruction),
     }
 
     async with httpx.AsyncClient(timeout=httpx.Timeout(cfg.timeout_seconds, connect=5.0)) as client:
@@ -155,6 +158,7 @@ async def stream_openai_chat(
     history: Sequence[ChatTurn],
     cfg: LLMConfig,
     api_key: str,
+    extra_instruction: str = "",
 ) -> AsyncIterator[str]:
     """Stream tokens from an OpenAI-compatible /chat/completions endpoint."""
     context = build_context_block(results)
@@ -165,7 +169,7 @@ async def stream_openai_chat(
         "stream": True,
         "temperature": cfg.temperature,
         "max_tokens": cfg.max_tokens,
-        "messages": _build_chat_messages(query, context, history),
+        "messages": _build_chat_messages(query, context, history, extra_instruction=extra_instruction),
     }
     async with httpx.AsyncClient(timeout=httpx.Timeout(cfg.timeout_seconds, connect=5.0)) as client:
         async with client.stream("POST", url, json=payload, headers=headers) as resp:

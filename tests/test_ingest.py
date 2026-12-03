@@ -53,3 +53,72 @@ def test_quality_filter_drops_pii_low_alpha_and_excluded_category() -> None:
 def test_doc_stem_dedup_key_matches_docx_variants() -> None:
     assert _doc_stem_key("10_-IT_syllabus.docx") == _doc_stem_key("10_-IT_syllabus_docx.docx.txt")
     assert alpha_ratio("abc 123") == 0.5
+
+
+def test_curated_2026_27_ingestion_and_pii_filter(tmp_path):
+    import json
+    from piet_rag.config import load_config
+    from piet_rag.ingest import load_and_chunk_corpus
+
+    ds = tmp_path / "piet_dataset"
+    cur = ds / "curated_2026_27"
+    cur.mkdir(parents=True)
+    records = [
+        {
+            "id": "fee_fact_1",
+            "source_type": "domain_qa",
+            "title": "B.Tech Fee 2026-27",
+            "text": "PIET B.Tech CSE 2026-27 annual total fee is Rs. 1,45,000 including Rs. 1,10,000 tuition.",
+            "category": "fees_2026_27",
+            "source": "https://www.piet.co.in/fees",
+            "academic_year": "2026-27",
+            "course": "B.Tech",
+            "branch": "CSE",
+            "semester": "Annual",
+            "last_verified": "2026-12-03",
+            "is_curated": True,
+        },
+        {
+            "id": "fee_qa_1",
+            "source_type": "domain_qa",
+            "instruction": "What is B.Tech CSE fee for 2026-27 at PIET?",
+            "output": "For 2026-27, B.Tech CSE total annual fee at PIET is Rs. 1,45,000.",
+            "category": "fees_2026_27",
+            "source": "https://www.piet.co.in/fees",
+            "academic_year": "2026-27",
+            "course": "B.Tech",
+            "branch": "CSE",
+            "semester": "Annual",
+            "last_verified": "2026-12-03",
+            "is_curated": True,
+        },
+        {
+            "id": "pii_should_drop",
+            "source_type": "domain_qa",
+            "title": "Student Resume Biodata 2026",
+            "text": "Personal student resume biodata record that must be dropped by the PII filter.",
+            "category": "general",
+            "source": "internal",
+            "academic_year": "2026-27",
+            "course": "All",
+            "branch": "All",
+            "semester": "All",
+            "last_verified": "2026-12-03",
+            "is_curated": True,
+        },
+    ]
+    (cur / "fees.jsonl").write_text("\n".join(json.dumps(r) for r in records) + "\n", encoding="utf-8")
+
+    cfg_dir = tmp_path / "configs"
+    cfg_dir.mkdir()
+    cfg_path = cfg_dir / "rag.yaml"
+    cfg_path.write_text(
+        "paths:\n  dataset_root: ./piet_dataset\n  index_dir: ./data\nsources:\n  curated_2026_27_jsonl:\n    - curated_2026_27/fees.jsonl\n",
+        encoding="utf-8",
+    )
+
+    chunks, stats = load_and_chunk_corpus(load_config(cfg_path))
+    assert len(chunks) == 2
+    assert stats.dropped_pii == 1
+    assert all(c.is_curated for c in chunks)
+    assert any("2026-27" in c.text and "1,45,000" in c.text for c in chunks)

@@ -51,7 +51,11 @@
           </div>
         </div>
 
-        <div class="topbar-right"></div>
+        <div class="topbar-right">
+          <button type="button" class="lead-toggle-btn" id="leadToggleBtn" title="Share student details for admission callback">
+            📋 Student Details
+          </button>
+        </div>
       </header>
 
       <div class="workspace">
@@ -88,6 +92,51 @@
           </div>
 
           <div class="composer-wrap">
+            <section class="lead-card" id="leadCard" hidden aria-label="Student Details Form">
+              <div class="lead-card-header">
+                <div>
+                  <strong>Share Student Details</strong>
+                  <span class="lead-sub">Saved for PIET Admission Desk callback</span>
+                </div>
+                <button type="button" class="icon-btn" id="leadCloseBtn" aria-label="Close student details form">✕</button>
+              </div>
+              <form class="lead-form" id="leadForm">
+                <div class="lead-grid">
+                  <input type="text" id="leadName" maxlength="100" placeholder="Student Name" aria-label="Student Name" />
+                  <input type="tel" id="leadPhone" maxlength="32" placeholder="Phone Number" aria-label="Phone Number" />
+                  <input type="email" id="leadEmail" maxlength="120" placeholder="Email Address" aria-label="Email Address" />
+                  <input type="text" id="leadCourse" maxlength="100" list="pietCoursesList" placeholder="Course / Branch (e.g. B.Tech CSE)" aria-label="Course or Branch" />
+                  <input type="text" id="leadCity" maxlength="80" placeholder="City" aria-label="City" />
+                  <button type="submit" class="lead-save-btn" id="leadSaveBtn">Save to Sheet</button>
+                </div>
+                <datalist id="pietCoursesList">
+                  <option value="B.Tech CSE"></option>
+                  <option value="B.Tech CSE (AI & ML)"></option>
+                  <option value="B.Tech CSE (AI & DS)"></option>
+                  <option value="B.Tech CSE (Cyber Security)"></option>
+                  <option value="B.Tech ECE"></option>
+                  <option value="B.Tech IT"></option>
+                  <option value="B.Tech Mechanical"></option>
+                  <option value="B.Tech Civil"></option>
+                  <option value="B.Tech Textile"></option>
+                  <option value="MBA"></option>
+                  <option value="MCA"></option>
+                  <option value="M.Tech CSE"></option>
+                  <option value="BBA (General)"></option>
+                  <option value="BBA (Digital Marketing)"></option>
+                  <option value="BBA (Business Analytics)"></option>
+                  <option value="BCA (General)"></option>
+                  <option value="BCA (CTIS)"></option>
+                  <option value="BCA (AI & ML)"></option>
+                  <option value="BCA (Data Science)"></option>
+                  <option value="B.Pharm"></option>
+                  <option value="D.Pharm"></option>
+                  <option value="Diploma ME"></option>
+                  <option value="Ph.D."></option>
+                </datalist>
+                <div class="lead-status" id="leadStatus" role="status" hidden></div>
+              </form>
+            </section>
             <form class="composer" id="chatForm">
               <div class="composer-pill">
                 <textarea

@@ -9,5 +9,7 @@ data/
 data_live
 logs/
 feedback_data/
+piet_student_leads.xlsx
+piet_dataset/raw_2026_27/
 .env
 .DS_Store

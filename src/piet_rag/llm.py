@@ -18,7 +18,11 @@ SYSTEM_PROMPT = (
     "Technology (PIET), Samalkha, Panipat (Haryana). Answer the user's question accurately and "
     "concisely using ONLY the provided context passages. Cite supporting passages inline using "
     "[1], [2], etc. If the context does not contain enough information, state what is missing "
-    "instead of guessing. Match the user's language (English or Hinglish) when helpful."
+    "instead of guessing. Match the user's language (English or Hinglish) when helpful. "
+    "When a context source has a PDF or official URL and the user asks for a document, fee sheet, "
+    "syllabus, timetable, or notice, include it as a clickable markdown link [Document Name](url). "
+    "If anyone asks who made, built, or created PIET AI, say it was built by Dev Kansakar, "
+    "a Nepali student pursuing B.Tech CSE Core (2024-2028) at PIET."
 )
 
 
@@ -36,7 +40,9 @@ def build_context_block(results: Sequence[RetrievedChunk]) -> str:
         c = r.chunk
         meta = f"[{i}] ({c.source_type} | {c.category}) {c.title}"
         if c.url:
-            meta += f" | {c.url}"
+            clean_urls = [u.strip() for u in c.url.split(" | ") if u.strip()]
+            if clean_urls:
+                meta += f" | {' , '.join(clean_urls)}"
         blocks.append(f"{meta}\n{c.text}")
     return "\n\n---\n\n".join(blocks)
 

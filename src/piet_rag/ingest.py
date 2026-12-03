@@ -408,5 +408,53 @@ def load_and_chunk_corpus(cfg: RagConfig) -> tuple[list[ChunkRecord], IngestStat
     ingest_qa_rows(enriched_rows, "enriched_qa", False)
     ingest_qa_rows(_iter_jsonl(root / cfg.sources.synthesized_qa_jsonl), "synthesized_qa", False)
 
+    # 7. Curated 2026-27 topic JSONL files (self-contained chunks & Q&As)
+    for rel in cfg.sources.curated_2026_27_jsonl:
+        p = root / rel
+        if not p.exists():
+            continue
+        for idx, obj in enumerate(_iter_jsonl(p)):
+            stats.raw_docs += 1
+            cat = (obj.get("category") or "curated_2026_27").strip()
+            src = (obj.get("source") or str(rel)).strip()
+            stype = (obj.get("source_type") or "domain_qa").strip()
+            curated = bool(obj.get("is_curated", True))
+            rec_id = str(obj.get("id") or f"{p.stem}_{idx}")
+            year = (obj.get("academic_year") or "2026-27").strip()
+            course = (obj.get("course") or "").strip()
+            branch = (obj.get("branch") or "").strip()
+            sem = (obj.get("semester") or "").strip()
+            meta_parts = [part for part in (cat, year, course, branch, sem) if part and part != "All"]
+            meta_tag = " | ".join(meta_parts[:4])
+
+            if "instruction" in obj:
+                q = (obj.get("instruction") or "").strip()
+                a = (obj.get("output") or "").strip()
+                if not q or len(a) < 20:
+                    stats.dropped_short += 1
+                    continue
+                qa_key = content_hash(f"{q} {a}")
+                if qa_key in seen_qa:
+                    stats.dropped_duplicate += 1
+                    continue
+                seen_qa.add(qa_key)
+                title = q[:90]
+                text = f"[{meta_tag}]\nQuestion: {q}\nAnswer: {a}"
+            else:
+                title = (obj.get("title") or rec_id).strip()
+                body = normalize_whitespace(obj.get("text") or "")
+                text = f"[{meta_tag}]\n{body}" if meta_tag and not body.startswith("[") else body
+                h = content_hash(text)
+                if h in seen_hashes:
+                    stats.dropped_duplicate += 1
+                    continue
+                seen_hashes.add(h)
+
+            if not _passes_quality_filter(text, title, cat, flt, stats):
+                continue
+
+            doc_chunks = chunk_plain_text(text, title, cat, chk) if len(text) > chk.chunk_size_chars else [text]
+            add_chunks(f"cur26_{rec_id}", stype, title, cat, src, doc_chunks, curated)
+
     stats.total_chunks = len(chunks)
     return chunks, stats
